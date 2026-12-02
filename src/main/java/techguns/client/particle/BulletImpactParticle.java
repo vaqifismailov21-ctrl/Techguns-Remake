@@ -74,7 +74,7 @@ public final class BulletImpactParticle extends Particle {
         float u1=frame%definition.columns/(float)definition.columns,u2=u1+1F/definition.columns,v1=frame/definition.columns/(float)definition.columns,v2=v1+1F/definition.columns;
         float radius=0.1F*Mth.lerp(partial,previousSize,size),rotation=(angle+partial*angleRate)*(float)Math.PI/180;
         var centre=interpolated(partial);Vector3f[] points={new Vector3f(-radius,-radius,0),new Vector3f(-radius,radius,0),new Vector3f(radius,radius,0),new Vector3f(radius,-radius,0)};
-        if(rotation>0.0001F)for(var p:points)techguns.util.MathCompat.rotZ(p,-rotation);
+        if(rotation>0.0001F)for(var p:points)techguns.util.M.rotZ(p,-rotation);
         float[][] uv={{u2,v2},{u2,v1},{u1,v1},{u1,v2}};int rgb=definition.rgb(progress);float alpha=definition.alpha(progress);
         var vertices=buffers.getBuffer(renderType);
         for(int plane=0;plane<(third?3:1);plane++)for(int i=0;i<4;i++) {
@@ -96,11 +96,11 @@ public final class BulletImpactParticle extends Particle {
         float rotation=(angle+partial*angleRate)*(float)Math.PI/180;
         var quaternion=new Quaternion(camera.rotation());
         // TGParticle only rotates positive angles; preserve that original branch.
-        if (rotation>0.0001F) techguns.util.MathCompat.rotZ(quaternion,-rotation);
+        if (rotation>0.0001F) techguns.util.M.rotZ(quaternion,-rotation);
         Vector3f[] corners={new Vector3f(-1,-1,0),new Vector3f(-1,1,0),new Vector3f(1,1,0),new Vector3f(1,-1,0)};
         if(definition.groundAligned) {
             corners=new Vector3f[]{new Vector3f(-1,0,-1),new Vector3f(1,0,-1),new Vector3f(1,0,1),new Vector3f(-1,0,1)};
-            quaternion=techguns.util.MathCompat.identity();if(rotation>0.0001F)techguns.util.MathCompat.rotY(quaternion,-rotation);
+            quaternion=techguns.util.M.identity();if(rotation>0.0001F)techguns.util.M.rotY(quaternion,-rotation);
         }
         float[][] uv={{u2,v2},{u2,v1},{u1,v1},{u1,v2}};
         int rgb=definition.rgb(progress); float alpha=definition.alpha(progress);
@@ -109,7 +109,7 @@ public final class BulletImpactParticle extends Particle {
         Vector3f[] trail=null;
         if(definition.streak) {
             var here=interpolated(partial).subtract(cameraPos);var there=previous.interpolated(partial).subtract(cameraPos);
-            var view=techguns.util.MathCompat.rot(new Vector3f(0,0,-1),camera.rotation());
+            var view=techguns.util.M.rot(new Vector3f(0,0,-1),camera.rotation());
             var width=new Vec3(view.x(),view.y(),view.z()).cross(there.subtract(here).normalize()).normalize();
             double oldRadius=0.1F*Mth.lerp(partial,previous.previousSize,previous.size);
             var points=new Vec3[]{here.add(width.scale(radius)),here.subtract(width.scale(radius)),there.subtract(width.scale(oldRadius)),there.add(width.scale(oldRadius))};
@@ -119,7 +119,7 @@ public final class BulletImpactParticle extends Particle {
         renderType.setupRenderState();
         builder.begin(VertexFormat.Mode.QUADS,DefaultVertexFormat.POSITION_COLOR_TEX);
         for(int i=0;i<4;i++) {
-            var p=trail==null?techguns.util.MathCompat.add(techguns.util.MathCompat.mul(techguns.util.MathCompat.rot(corners[i].copy(),quaternion),radius),px,py,pz):trail[i];
+            var p=trail==null?techguns.util.M.add(techguns.util.M.mul(techguns.util.M.rot(corners[i].copy(),quaternion),radius),px,py,pz):trail[i];
             builder.vertex(p.x(),p.y(),p.z()).color((rgb>>16&255)/255F*rCol,(rgb>>8&255)/255F*gCol,(rgb&255)/255F*bCol,alpha).uv(uv[i][0],uv[i][1]).endVertex();
         }
         BufferUploader.drawWithShader(builder.end()); renderType.clearRenderState();

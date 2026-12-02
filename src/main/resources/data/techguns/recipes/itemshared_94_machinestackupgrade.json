@@ -7,13 +7,13 @@
   ],
   "key": {
     "p": {
-      "tag": "forge:plates/iron"
+      "tag": "forge:wires/gold"
     },
     "c": {
-      "item": "minecraft:chest"
+      "item": "techguns:machine_upgrade_template"
     },
     "g": {
-      "tag": "forge:dyes/green"
+      "item": "minecraft:chest"
     },
     "n": {
       "tag": "forge:ingots/gold"

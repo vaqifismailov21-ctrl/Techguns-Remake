@@ -19,6 +19,8 @@ public final class TGItems {
     private static final Map<String, BooleanSupplier> ENABLED = new LinkedHashMap<>();
     public static final RegistryObject<ItemRadAway> RAD_AWAY = ITEMS.register("radaway", () -> new ItemRadAway(new Item.Properties()));
     public static final RegistryObject<ItemRadpills> RAD_PILLS = ITEMS.register("radpills", () -> new ItemRadpills(new Item.Properties()));
+    public static final RegistryObject<techguns.items.MedkitItem> BANDAGES = ITEMS.register("bandages", () -> new techguns.items.MedkitItem(60, 2F, 300, 0, new Item.Properties()));
+    public static final RegistryObject<techguns.items.MedkitItem> MEDKIT = ITEMS.register("medkit", () -> new techguns.items.MedkitItem(50, 6F, 400, 1, new Item.Properties()));
     public static final RegistryObject<SharedMaterialItem> STONE_BULLETS = shared("stonebullets", 0, TGSlotType.AMMOSLOT, 64, () -> true);
     public static final RegistryObject<SharedMaterialItem> PISTOL_ROUNDS = shared("pistolrounds", 1, TGSlotType.AMMOSLOT, 64, () -> true);
     public static final RegistryObject<SharedMaterialItem> SHOTGUN_ROUNDS = shared("shotgunrounds", 2, TGSlotType.AMMOSLOT, 64, () -> true);
@@ -125,6 +127,22 @@ public final class TGItems {
     public static final RegistryObject<SharedMaterialItem> QUARTZ_ROD = shared("quartzrod", 103, TGSlotType.NORMAL, 64, () -> true);
     public static final RegistryObject<SharedMaterialItem> RC_HEAT_RAY = shared("rcheatray", 104, TGSlotType.REACTION_CHAMBER_FOCUS, 64, () -> true);
     public static final RegistryObject<SharedMaterialItem> RC_UV_EMITTER = shared("rcuvemitter", 105, TGSlotType.REACTION_CHAMBER_FOCUS, 64, () -> true);
+    // parts of the late armours and the UV emitter (as in the Techguns community edition)
+    public static final RegistryObject<SharedMaterialItem> MK2_POWER_PLATE = shared("platepowermk2", 156, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> DOOM_PLATE = shared("platepowerdoom", 157, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> REINFORCED_ELECTRIC_ENGINE = shared("reinforced_electric_engine", 158, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> INGOT_HELLISH = shared("ingothellish", 159, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> UV_ELEMENT = shared("uvelement", 160, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> MACHINE_UPGRADE_TEMPLATE = shared("machine_upgrade_template", 161, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> MACHINE_UPGRADE_STEAM = shared("machine_upgrade_steam", 162, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> CYBERDEMON_FLESH = shared("cyberdemon_flesh", 163, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> BLUEPRINTS = shared("blueprints", 164, TGSlotType.NORMAL, 16, () -> true);
+    public static final RegistryObject<SharedMaterialItem> CYBERNETIC_WIRING = shared("cybernetic_wiring", 165, TGSlotType.NORMAL, 64, () -> true);
+    public static final RegistryObject<SharedMaterialItem> NETHERCHARGE_EMPTY = shared("nethercharge_empty", 166, TGSlotType.AMMOSLOT, 64, () -> true);
+    /** Blueprints for the energy blocks, found in Techguns structure chests. */
+    public static final RegistryObject<techguns.items.blueprint.BlueprintItem> BLUEPRINT_GENERATORS = ITEMS.register("blueprint_generators", () -> new techguns.items.blueprint.BlueprintItem(techguns.items.blueprint.Blueprints.GENERATORS, net.minecraft.world.item.Rarity.UNCOMMON));
+    public static final RegistryObject<techguns.items.blueprint.BlueprintItem> BLUEPRINT_POWER_PLANTS = ITEMS.register("blueprint_power_plants", () -> new techguns.items.blueprint.BlueprintItem(techguns.items.blueprint.Blueprints.POWER_PLANTS, net.minecraft.world.item.Rarity.RARE));
+    public static final RegistryObject<techguns.items.blueprint.BlueprintItem> BLUEPRINT_REACTORS = ITEMS.register("blueprint_reactors", () -> new techguns.items.blueprint.BlueprintItem(techguns.items.blueprint.Blueprints.REACTORS, net.minecraft.world.item.Rarity.EPIC));
     public static final RegistryObject<SharedMaterialItem> SHOTGUN_ROUNDS_INCENDIARY = shared("shotgunrounds_incendiary", 106, TGSlotType.AMMOSLOT, 64, () -> true);
     public static final RegistryObject<SharedMaterialItem> AS50_MAGAZINE_INCENDIARY = shared("as50magazine_incendiary", 107, TGSlotType.AMMOSLOT, 64, () -> true);
     public static final RegistryObject<SharedMaterialItem> SNIPER_ROUNDS_INCENDIARY = shared("sniperrounds_incendiary", 108, TGSlotType.AMMOSLOT, 64, () -> true);

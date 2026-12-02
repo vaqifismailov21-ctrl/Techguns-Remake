@@ -12,6 +12,8 @@ import techguns.damagesystem.TGDamageSource;
 /** Adapted from original ArmySoldier; equipment branches and damage values are retained. */
 public class ArmySoldier extends GenericNPC {
 public ArmySoldier(EntityType<? extends GenericNPC> type,Level level){super(type,level);setTGArmorStats(8.0f, 0f);}
+@Override protected boolean hears(){return true;}
+{setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER,-1);}
 public static final ResourceLocation LOOT=new ResourceLocation(Techguns.MODID,"entities/armysoldier");
 protected void addRandomArmor(int difficulty) {
 
@@ -63,4 +65,7 @@ protected ResourceLocation getDefaultLootTable() {
 	}
 public static AttributeSupplier.Builder attributes(){return GenericNPC.attributes().add(Attributes.MOVEMENT_SPEED,0.30D).add(Attributes.MAX_HEALTH,25).add(Attributes.ATTACK_DAMAGE,4).add(Attributes.FOLLOW_RANGE,75.0D);}
 @Override protected void playStepSound(net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state){playSound(getStepSound(),.15f,1);}
+    @Override protected boolean shouldDespawnInPeaceful() {
+        return super.shouldDespawnInPeaceful() && !techguns.community.Recruit.allied(this);
+    }
 }

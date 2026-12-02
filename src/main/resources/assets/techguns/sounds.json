@@ -2,8 +2,14 @@
   "guns.assaultriflefire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/ar1_shot_a",
-      "techguns:guns/ar1_shot_b"
+      {
+        "name": "techguns:guns/ar1_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/ar1_shot_b",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.assaultriflereload": {
@@ -15,9 +21,18 @@
   "guns.handgunfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/handgun_shot_a",
-      "techguns:guns/handgun_shot_b",
-      "techguns:guns/handgun_shot_c"
+      {
+        "name": "techguns:guns/handgun_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/handgun_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/handgun_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.handgunreload": {
@@ -35,17 +50,35 @@
   "guns.pistolfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/pistol_shot_a",
-      "techguns:guns/pistol_shot_b",
-      "techguns:guns/pistol_shot_c"
+      {
+        "name": "techguns:guns/pistol_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pistol_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pistol_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.sawedofffire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/sawedoff_shot_a",
-      "techguns:guns/sawedoff_shot_b",
-      "techguns:guns/sawedoff_shot_c"
+      {
+        "name": "techguns:guns/sawedoff_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/sawedoff_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/sawedoff_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.sawedoffreload": {
@@ -57,9 +90,18 @@
   "guns.boltactionfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/boltaction_shot_a",
-      "techguns:guns/boltaction_shot_b",
-      "techguns:guns/boltaction_shot_c"
+      {
+        "name": "techguns:guns/boltaction_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/boltaction_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/boltaction_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.boltactionreload": {
@@ -77,11 +119,26 @@
   "guns.flamethrowerfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/flamethrower_shot_a",
-      "techguns:guns/flamethrower_shot_b",
-      "techguns:guns/flamethrower_shot_c",
-      "techguns:guns/flamethrower_shot_d",
-      "techguns:guns/flamethrower_shot_e"
+      {
+        "name": "techguns:guns/flamethrower_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/flamethrower_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/flamethrower_shot_c",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/flamethrower_shot_d",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/flamethrower_shot_e",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.flamethrowerstart": {
@@ -99,29 +156,53 @@
   "guns.combatshotgunfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/combatshotgun_shot_a",
-      "techguns:guns/combatshotgun_shot_b",
-      "techguns:guns/combatshotgun_shot_c"
+      {
+        "name": "techguns:guns/combatshotgun_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/combatshotgun_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/combatshotgun_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.combatshotgunreload": {
     "category": "player",
     "sounds": [
-      "techguns:guns/combatshotgun_reload"
+      {
+        "name": "techguns:guns/combatshotgun_reload",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.combatshotgunpump": {
     "category": "player",
     "sounds": [
-      "techguns:guns/combatshotgun_pump"
+      {
+        "name": "techguns:guns/combatshotgun_pump",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.lasergunfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/lasergun_shot_a",
-      "techguns:guns/lasergun_shot_b",
-      "techguns:guns/lasergun_shot_c"
+      {
+        "name": "techguns:guns/lasergun_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/lasergun_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/lasergun_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.lasergunreload": {
@@ -133,9 +214,18 @@
   "guns.rocketfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/rocket_shot_a",
-      "techguns:guns/rocket_shot_b",
-      "techguns:guns/rocket_shot_c"
+      {
+        "name": "techguns:guns/rocket_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/rocket_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/rocket_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.rocketreload": {
@@ -147,9 +237,18 @@
   "guns.biogunfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/biogun_shot_a",
-      "techguns:guns/biogun_shot_b",
-      "techguns:guns/biogun_shot_c"
+      {
+        "name": "techguns:guns/biogun_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/biogun_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/biogun_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.biogunreload": {
@@ -175,9 +274,18 @@
   "guns.thompsonfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/thompson_shot_a",
-      "techguns:guns/thompson_shot_b",
-      "techguns:guns/thompson_shot_c"
+      {
+        "name": "techguns:guns/thompson_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/thompson_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/thompson_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.thompsonreload": {
@@ -189,9 +297,18 @@
   "guns.revolverfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/revolver_shot_a",
-      "techguns:guns/revolver_shot_b",
-      "techguns:guns/revolver_shot_c"
+      {
+        "name": "techguns:guns/revolver_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/revolver_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/revolver_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.revolverreload": {
@@ -213,9 +330,18 @@
   "guns.ak47fire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/ak47_shot_a",
-      "techguns:guns/ak47_shot_b",
-      "techguns:guns/ak47_shot_c"
+      {
+        "name": "techguns:guns/ak47_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/ak47_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/ak47_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.ak47reload": {
@@ -227,8 +353,14 @@
   "guns.as50fire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/as50_shot_a",
-      "techguns:guns/as50_shot_b"
+      {
+        "name": "techguns:guns/as50_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/as50_shot_b",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.as50reload": {
@@ -240,10 +372,22 @@
   "guns.teslafire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/teslagun_shot_a",
-      "techguns:guns/teslagun_shot_b",
-      "techguns:guns/teslagun_shot_c",
-      "techguns:guns/teslagun_shot_d"
+      {
+        "name": "techguns:guns/teslagun_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/teslagun_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/teslagun_shot_c",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/teslagun_shot_d",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.teslareload": {
@@ -255,11 +399,26 @@
   "guns.pdwfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/pdw_shot_a",
-      "techguns:guns/pdw_shot_b",
-      "techguns:guns/pdw_shot_c",
-      "techguns:guns/pdw_shot_d",
-      "techguns:guns/pdw_shot_e"
+      {
+        "name": "techguns:guns/pdw_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pdw_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pdw_shot_c",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pdw_shot_d",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pdw_shot_e",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.pdwreload": {
@@ -271,9 +430,18 @@
   "guns.lmgfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/lmg_shot_a",
-      "techguns:guns/lmg_shot_b",
-      "techguns:guns/lmg_shot_c"
+      {
+        "name": "techguns:guns/lmg_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/lmg_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/lmg_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.lmgreload": {
@@ -285,31 +453,61 @@
   "guns.silencedm4fire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/silencedm4_shot_a",
-      "techguns:guns/silencedm4_shot_b"
+      {
+        "name": "techguns:guns/silencedm4_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/silencedm4_shot_b",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.goldenrevolverfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/goldenrevolver_shot_a",
-      "techguns:guns/goldenrevolver_shot_b",
-      "techguns:guns/goldenrevolver_shot_c"
+      {
+        "name": "techguns:guns/goldenrevolver_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/goldenrevolver_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/goldenrevolver_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.pulseriflefire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/pulserifle_shot_a",
-      "techguns:guns/pulserifle_shot_b",
-      "techguns:guns/pulserifle_shot_c",
-      "techguns:guns/pulserifle_shot_d"
+      {
+        "name": "techguns:guns/pulserifle_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pulserifle_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pulserifle_shot_c",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/pulserifle_shot_d",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.pulseriflefirestereo": {
     "category": "player",
     "sounds": [
-      "techguns:guns/pulserifle_shot_stereo"
+      {
+        "name": "techguns:guns/pulserifle_shot_stereo",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.pulseriflereload": {
@@ -361,10 +559,22 @@
   "guns.cyberdemonblasterfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/cdb_shot_a",
-      "techguns:guns/cdb_shot_b",
-      "techguns:guns/cdb_shot_c",
-      "techguns:guns/cdb_shot_d"
+      {
+        "name": "techguns:guns/cdb_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/cdb_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/cdb_shot_c",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/cdb_shot_d",
+        "attenuation_distance": 48
+      }
     ]
   },
   "effects.steamarmorjump": {
@@ -384,10 +594,22 @@
   "guns.minigunfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/minigun_shot_a",
-      "techguns:guns/minigun_shot_b",
-      "techguns:guns/minigun_shot_c",
-      "techguns:guns/minigun_shot_d"
+      {
+        "name": "techguns:guns/minigun_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/minigun_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/minigun_shot_c",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/minigun_shot_d",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.minigunstart": {
@@ -405,9 +627,18 @@
   "guns.alienblasterfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/alienblaster_shot_a",
-      "techguns:guns/alienblaster_shot_b",
-      "techguns:guns/alienblaster_shot_c"
+      {
+        "name": "techguns:guns/alienblaster_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/alienblaster_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/alienblaster_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.alienblasterreload": {
@@ -546,9 +777,18 @@
   "guns.powerhammerfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/powerhammer_shot_a",
-      "techguns:guns/powerhammer_shot_b",
-      "techguns:guns/powerhammer_shot_c"
+      {
+        "name": "techguns:guns/powerhammer_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/powerhammer_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/powerhammer_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.powerhammerswing": {
@@ -594,9 +834,18 @@
   "guns.blasterriflefire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/blasterrifle_shot_a",
-      "techguns:guns/blasterrifle_shot_b",
-      "techguns:guns/blasterrifle_shot_c"
+      {
+        "name": "techguns:guns/blasterrifle_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/blasterrifle_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/blasterrifle_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "nightvision.on": {
@@ -686,9 +935,18 @@
   "guns.grenadelauncherfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/grenadelauncher_shot_a",
-      "techguns:guns/grenadelauncher_shot_b",
-      "techguns:guns/grenadelauncher_shot_c"
+      {
+        "name": "techguns:guns/grenadelauncher_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/grenadelauncher_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/grenadelauncher_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.grenadelauncherreload": {
@@ -710,9 +968,18 @@
   "guns.augfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/aug_shot_a",
-      "techguns:guns/aug_shot_b",
-      "techguns:guns/aug_shot_c"
+      {
+        "name": "techguns:guns/aug_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/aug_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/aug_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.augreload": {
@@ -724,15 +991,27 @@
   "guns.sonicshotgunfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/sonicshotgun_shot_a",
-      "techguns:guns/sonicshotgun_shot_b",
-      "techguns:guns/sonicshotgun_shot_c"
+      {
+        "name": "techguns:guns/sonicshotgun_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/sonicshotgun_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/sonicshotgun_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.sonicshotgunreload": {
     "category": "player",
     "sounds": [
-      "techguns:guns/sonicshotgun_reload"
+      {
+        "name": "techguns:guns/sonicshotgun_reload",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.chainsawswing": {
@@ -882,12 +1161,30 @@
   "guns.beamgunfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/beamgun_loop_a",
-      "techguns:guns/beamgun_loop_b",
-      "techguns:guns/beamgun_loop_c",
-      "techguns:guns/beamgun_loop_d",
-      "techguns:guns/beamgun_loop_e",
-      "techguns:guns/beamgun_loop_f"
+      {
+        "name": "techguns:guns/beamgun_loop_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/beamgun_loop_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/beamgun_loop_c",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/beamgun_loop_d",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/beamgun_loop_e",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/beamgun_loop_f",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.beamgunstart": {
@@ -908,9 +1205,18 @@
   "guns.mac10fire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/mac10_shot_a",
-      "techguns:guns/mac10_shot_b",
-      "techguns:guns/mac10_shot_c"
+      {
+        "name": "techguns:guns/mac10_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/mac10_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/mac10_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.mac10reload": {
@@ -922,9 +1228,18 @@
   "guns.scarfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/scar_shot_a",
-      "techguns:guns/scar_shot_b",
-      "techguns:guns/scar_shot_c"
+      {
+        "name": "techguns:guns/scar_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/scar_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/scar_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.scarreload": {
@@ -936,9 +1251,18 @@
   "guns.vectorfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/vector_shot_a",
-      "techguns:guns/vector_shot_b",
-      "techguns:guns/vector_shot_c"
+      {
+        "name": "techguns:guns/vector_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/vector_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/vector_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.vectorreload": {
@@ -950,17 +1274,35 @@
   "guns.mibblasterfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/mib_blaster_shot_a",
-      "techguns:guns/mib_blaster_shot_b",
-      "techguns:guns/mib_blaster_shot_c"
+      {
+        "name": "techguns:guns/mib_blaster_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/mib_blaster_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/mib_blaster_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.gaussriflefire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/gaussrifle_shot_a",
-      "techguns:guns/gaussrifle_shot_b",
-      "techguns:guns/gaussrifle_shot_c"
+      {
+        "name": "techguns:guns/gaussrifle_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/gaussrifle_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/gaussrifle_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.gaussriflereload": {
@@ -1013,9 +1355,18 @@
   "guns.guidedmissilelauncherfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/guidedmissilelauncher_shot_a",
-      "techguns:guns/guidedmissilelauncher_shot_a",
-      "techguns:guns/guidedmissilelauncher_shot_a"
+      {
+        "name": "techguns:guns/guidedmissilelauncher_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/guidedmissilelauncher_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/guidedmissilelauncher_shot_a",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.impact.bricks": {
@@ -1124,15 +1475,27 @@
   "guns.tfgfire_old": {
     "category": "player",
     "sounds": [
-      "techguns:guns/tfg_shot_a",
-      "techguns:guns/tfg_shot_b",
-      "techguns:guns/tfg_shot_c"
+      {
+        "name": "techguns:guns/tfg_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/tfg_shot_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/tfg_shot_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.tfgfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/tfg_shot_v2"
+      {
+        "name": "techguns:guns/tfg_shot_v2",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.tfgcharge": {
@@ -1192,16 +1555,31 @@
   "guns.laserpistolfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/laser_pistol_shot_a",
-      "techguns:guns/laser_pistol_shot_b"
+      {
+        "name": "techguns:guns/laser_pistol_shot_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/laser_pistol_shot_b",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.shishkebabfire": {
     "category": "player",
     "sounds": [
-      "techguns:guns/shishkebab_swing_a",
-      "techguns:guns/shishkebap_swing_b",
-      "techguns:guns/shishkebap_swing_c"
+      {
+        "name": "techguns:guns/shishkebab_swing_a",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/shishkebab_swing_b",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "techguns:guns/shishkebab_swing_c",
+        "attenuation_distance": 48
+      }
     ]
   },
   "guns.shishkebabreload": {
@@ -1226,6 +1604,148 @@
     "category": "block",
     "sounds": [
       "techguns:blocks/techdoor_state_finished"
+    ]
+  },
+  "power.fuel_generator": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.fuel_generator",
+    "sounds": [
+      {
+        "name": "techguns:power/fuel_generator",
+        "stream": false
+      }
+    ]
+  },
+  "power.liquid_generator": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.liquid_generator",
+    "sounds": [
+      {
+        "name": "techguns:power/liquid_generator",
+        "stream": false
+      }
+    ]
+  },
+  "power.geothermal_generator": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.geothermal_generator",
+    "sounds": [
+      {
+        "name": "techguns:power/geothermal_generator",
+        "stream": false
+      }
+    ]
+  },
+  "power.nuclear_generator": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.nuclear_generator",
+    "sounds": [
+      {
+        "name": "techguns:power/nuclear_generator",
+        "stream": false
+      }
+    ]
+  },
+  "power.floodlight_on": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.floodlight_on",
+    "sounds": [
+      {
+        "name": "techguns:power/floodlight_on",
+        "stream": false
+      }
+    ]
+  },
+  "power.energy_cell_full": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.energy_cell_full",
+    "sounds": [
+      {
+        "name": "techguns:power/energy_cell_full",
+        "stream": false
+      }
+    ]
+  },
+  "power.plant_wind": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.plant_wind",
+    "sounds": [
+      {
+        "name": "techguns:power/plant_wind",
+        "stream": false
+      }
+    ]
+  },
+  "power.plant_geothermal": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.plant_geothermal",
+    "sounds": [
+      {
+        "name": "techguns:power/plant_geothermal",
+        "stream": false
+      }
+    ]
+  },
+  "power.plant_fission": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.plant_fission",
+    "sounds": [
+      {
+        "name": "techguns:power/plant_fission",
+        "stream": false
+      }
+    ]
+  },
+  "power.plant_fusion": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.plant_fusion",
+    "sounds": [
+      {
+        "name": "techguns:power/plant_fusion",
+        "stream": false
+      }
+    ]
+  },
+  "power.solar_panel": {
+    "category": "block",
+    "subtitle": "subtitles.techguns.power.solar_panel",
+    "sounds": [
+      {
+        "name": "techguns:power/solar_panel",
+        "stream": false
+      }
+    ]
+  },
+  "guns.cyberdemonblasterreload": {
+    "category": "player",
+    "sounds": [
+      "techguns:guns/lasergun_reload"
+    ]
+  },
+  "jetpack.end": {
+    "category": "player",
+    "sounds": [
+      "techguns:items/jetpack_stop_a",
+      "techguns:items/jetpack_stop_b",
+      "techguns:items/jetpack_stop_c"
+    ]
+  },
+  "guns.switchammo": {
+    "category": "player",
+    "sounds": [
+      "techguns:guns/ammo_type_switch"
+    ]
+  },
+  "items.blueprint": {
+    "category": "player",
+    "sounds": [
+      "techguns:items/blueprint_sound"
+    ]
+  },
+  "machines.rc_sel": {
+    "category": "block",
+    "sounds": [
+      "techguns:machines/rc_sel"
     ]
   }
 }

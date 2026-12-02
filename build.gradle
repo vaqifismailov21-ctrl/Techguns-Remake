@@ -7,8 +7,10 @@ group = 'techguns'
 version = mod_version
 base { archivesName = 'Techguns-1.19.2-Forge' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-def flag = { String name -> providers.gradleProperty(name).getOrElse('false').toBoolean() }
+// Keep verification compilation/resources separate from an interactive development client.
+if (providers.gradleProperty('isolatedBuild').getOrElse('false').toBoolean()) {
+    layout.buildDirectory.set(layout.projectDirectory.dir('build-verification'))
+}
 
 minecraft {
     mappings channel: 'official', version: minecraft_version
@@ -17,27 +19,87 @@ minecraft {
         configureEach {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'info'
-            if (flag('withJei') || flag('withPatchouli')) {
+            if (providers.gradleProperty('verifyPatchouli').getOrElse('false').toBoolean() || providers.gradleProperty('withJei').getOrElse('false').toBoolean() || providers.gradleProperty('withTestTools').getOrElse('false').toBoolean()) {
                 property 'mixin.env.remapRefMap', 'true'
                 property 'mixin.env.refMapRemappingFile', layout.buildDirectory.file('createSrgToMcp/output.srg').get().asFile.absolutePath
             }
             mods { techguns { source sourceSets.main } }
         }
-        client {}
-        server { args '--nogui' }
+        client {
+            property 'techguns.verifyClientResources', providers.gradleProperty('verifyClientResources').getOrElse('false')
+            property 'techguns.verifyWeaponVisuals', providers.gradleProperty('verifyWeaponVisuals').getOrElse('false')
+        }
+        fireClient {
+            parent runs.client
+            workingDirectory project.file('run-fire-verification')
+            property 'techguns.verifyFireAll', 'true'
+            args '--width', '1280', '--height', '720'
+        }
+        verificationClient {
+            parent runs.client
+            workingDirectory project.file('run-verification')
+            property 'techguns.verifyClientResources', 'true'
+            property 'techguns.verifyWeaponVisuals', 'true'
+            property 'techguns.verifyAllItems', 'true'
+            property 'techguns.verificationExit', 'true'
+        }
+        // Screenshot client for the project page: 1920x1080, opens the singleplayer world "Showcase" of run-compare.
+        showcaseClient {
+            parent runs.client
+            workingDirectory project.file('run-compare')
+            args '--width', '1920', '--height', '1080', '--username', 'Dev', '--uuid', '380df991f603344ca090369bad2a924a'
+        }
+        // Interactive client for visual checks: opens the singleplayer world "World" of run-compare.
+        compareClient {
+            parent runs.client
+            workingDirectory project.file('run-compare')
+            args '--width', '1280', '--height', '720', '--username', 'Dev', '--uuid', '380df991f603344ca090369bad2a924a'
+        }
+        worldVerificationClient {
+            parent runs.verificationClient
+            workingDirectory project.file('run-world-verification')
+            property 'techguns.verifyWeaponVisuals', 'false'
+            property 'techguns.verifyAllItems', 'false'
+            property 'techguns.verifyWorldInterfaces', 'true'
+            property 'techguns.skipScopeInput', providers.gradleProperty('skipScopeInput').getOrElse('false')
+            property 'techguns.verifyManual', providers.gradleProperty('verifyManual').getOrElse('false')
+            property 'techguns.verifyJei', providers.gradleProperty('verifyJei').getOrElse('false')
+            args '--width', '1280', '--height', '720'
+        }
+        server {
+            args '--nogui'
+            // Natural world generation check (NaturalGenerationVerifier): -PnaturalGenerationMode=generate|reload runServer
+            if (providers.gradleProperty('naturalGenerationMode').isPresent()) {
+                workingDirectory project.file(providers.gradleProperty('naturalGenerationDirectory').getOrElse('run-natural-generation'))
+                property 'techguns.verifyNaturalGeneration', providers.gradleProperty('naturalGenerationMode').get()
+            }
+        }
+        gameTestServer {
+            workingDirectory project.file(providers.gradleProperty('gameTestDirectory').getOrElse('run-gametest'))
+            property 'forge.enabledGameTestNamespaces', 'techguns'
+        }
         data { args '--mod', 'techguns', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/') }
     }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
-repositories { mavenCentral(); maven { url = 'https://maven.blamejared.com' } }
+repositories { mavenCentral(); maven { url = 'https://maven.blamejared.com' }; maven { url = 'https://api.modrinth.com/maven' } }
+dependencies { minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}" }
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly fg.deobf('mezz.jei:jei-1.19.2-common-api:11.80.0.1093')
     compileOnly fg.deobf('mezz.jei:jei-1.19.2-forge-api:11.80.0.1093')
-    // Optional in the development client: gradlew runClient -PwithJei=true -PwithPatchouli=true
-    if (flag('withJei')) { runtimeOnly fg.deobf('mezz.jei:jei-1.19.2-forge:11.80.0.1093') }
-    if (flag('withPatchouli')) { runtimeOnly fg.deobf('vazkii.patchouli:Patchouli:1.19.2-77') }
+}
+if (providers.gradleProperty('withJei').getOrElse('false').toBoolean()) {
+    dependencies { runtimeOnly fg.deobf('mezz.jei:jei-1.19.2-forge:11.80.0.1093') }
+}
+if (providers.gradleProperty('withTestTools').getOrElse('false').toBoolean()) {
+    dependencies {
+        // This release includes a refmap and works in the mapped development client.
+        // TODO(1.19.2): Target Dummy / Moonlight builds for 1.19.2 Forge (the 1.20.1 ones do not load here).
+    }
+}
+if (providers.gradleProperty('verifyPatchouli').getOrElse('false').toBoolean()) {
+    dependencies { runtimeOnly fg.deobf('vazkii.patchouli:Patchouli:1.19.2-77') }
 }
 
 // The Techguns manual is a Patchouli book. Patchouli (CC BY-NC-SA 3.0, by Vazkii) is shipped inside the mod jar
@@ -60,3 +122,13 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Compile classpath for compiling outside Gradle (cloud checks).
+tasks.register('exportClasspath', Copy) {
+    from configurations.compileClasspath
+    into layout.buildDirectory.dir('export-classpath')
+}
+dependencies { compileOnly files('libs/jer-api-1.19.2-1.2.3.243.jar') }
+
+dependencies { compileOnly fileTree(dir: 'libs/apotheosis-compile', include: '*.jar') }
+tasks.withType(Jar).configureEach { manifest.attributes('MixinConfigs': 'techguns.apoth.mixins.json') }

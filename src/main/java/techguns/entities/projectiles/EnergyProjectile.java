@@ -40,7 +40,7 @@ public final class EnergyProjectile extends GenericProjectile {
             if(mode==Mode.NDR&&shooter!=null){
                 double yaw=Math.toRadians(shooter.getYHeadRot());
                 setPos(shooter.getX()-Math.cos(yaw)*0.16,shooter.getEyeY()-0.10000000149011612,shooter.getZ()-Math.sin(yaw)*0.16);
-                setDeltaMovement(shooter.getLookAngle().scale(speed));setYRot(shooter.getYHeadRot());setXRot(shooter.getXRot());
+                setDeltaMovement(shooter.getViewVector(1.0F).scale(speed));setYRot(shooter.getYHeadRot());setXRot(shooter.getXRot());
                 traceBeam();
             }
             if(--ticksToLive<=0)discard();
@@ -58,7 +58,7 @@ public final class EnergyProjectile extends GenericProjectile {
         HitResult hit=findEntityOnPath(start,end);if(hit==null&&block.getType()!=HitResult.Type.MISS)hit=block;
         if(hit instanceof EntityHitResult e&&e.getEntity() instanceof Player victim&&shooter instanceof Player owner&&!owner.canHarmPlayer(victim))hit=null;
         beamDistance=hit==null?speed:start.distanceTo(hit.getLocation());
-        if(hit!=null)onHit(hit);traced=true;
+        if(hit!=null) { techguns.community.OptionalShots.impact(this, hit); onHit(hit); }traced=true;
     }
     @Override protected EntityHitResult findEntityOnPath(Vec3 start,Vec3 end){
         if(mode!=Mode.SONIC)return super.findEntityOnPath(start,end);
@@ -93,7 +93,7 @@ public final class EnergyProjectile extends GenericProjectile {
             arc.previousTeslaTarget=source.getUUID();
             arc.configure(damage*0.75F,speed,10,damageDropStart,damageDropEnd,damageMin,penetration,blockdamage);
             arc.beamLifetime=10;arc.setPos(from);arc.initStartPos();arc.setDeltaMovement(to.subtract(from).normalize().scale(speed));arc.beamDistance=from.distanceTo(to);arc.traced=true;arc.noCulling=true;
-            arc.onHit(new EntityHitResult(next,to));level.addFreshEntity(arc);break;
+            var arcHit = new EntityHitResult(next,to); techguns.community.OptionalShots.impact(arc, arcHit); arc.onHit(arcHit);level.addFreshEntity(arc);break;
         }
     }
     @Override protected void onHitEffect(LivingEntity target,HitResult hit){

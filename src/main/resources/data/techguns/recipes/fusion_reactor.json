@@ -1,0 +1,31 @@
+{
+  "type": "techguns:blueprint_shaped",
+  "category": "misc",
+  "pattern": [
+    "CEC",
+    "KNK",
+    "CAC"
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:plates/carbon"
+    },
+    "E": {
+      "tag": "forge:circuits/elite"
+    },
+    "K": {
+      "item": "techguns:fusion_coil"
+    },
+    "N": {
+      "item": "techguns:nuclearpowercell"
+    },
+    "A": {
+      "item": "techguns:antigravcore"
+    }
+  },
+  "result": {
+    "item": "techguns:fusion_reactor",
+    "count": 1
+  },
+  "blueprint": "reactors"
+}

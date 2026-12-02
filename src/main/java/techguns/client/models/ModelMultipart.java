@@ -9,6 +9,8 @@ import net.minecraft.client.renderer.block.model.ItemTransforms;
 public abstract class ModelMultipart {
     public int textureWidth = 64;
     public int textureHeight = 32;
+    /** Counts cubes so coplanar faces of different boxes get a stable, sub-pixel depth order. */
+    int cubeOrder;
     PoseStack pose;
     VertexConsumer vertices;
     int light;
@@ -74,7 +76,7 @@ public abstract class ModelMultipart {
     protected void translate(double x, double y, double z) { pose.translate(x, y, z); }
     protected void scale(double x,double y,double z) { pose.scale((float)x,(float)y,(float)z); }
     protected void rotate(float angle,float x,float y,float z) {
-        pose.mulPose(techguns.util.MathCompat.axis((float)Math.toRadians(angle),techguns.util.MathCompat.norm(new com.mojang.math.Vector3f(x,y,z))));
+        pose.mulPose(techguns.util.M.axis((float)Math.toRadians(angle),techguns.util.M.norm(new com.mojang.math.Vector3f(x,y,z))));
     }
     protected void enableFXLighting() { savedLights.push(light);light=net.minecraft.client.renderer.LightTexture.FULL_BRIGHT; }
     protected void disableFXLighting() { light=savedLights.pop(); }

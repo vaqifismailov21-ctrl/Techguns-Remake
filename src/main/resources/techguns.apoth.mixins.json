@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"techguns.compat.mixin","compatibilityLevel":"JAVA_17","mixins":["NativeFirearmAffixes"],"injectors":{"defaultRequire":1}}

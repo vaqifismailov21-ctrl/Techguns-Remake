@@ -5,6 +5,10 @@
     "techguns:ore_tin",
     "techguns:ore_lead",
     "techguns:ore_titanium",
-    "techguns:ore_uranium"
+    "techguns:ore_uranium",
+    "techguns:deepslate_ore_tin",
+    "techguns:deepslate_ore_lead",
+    "techguns:deepslate_ore_titanium",
+    "techguns:deepslate_ore_uranium"
   ]
 }

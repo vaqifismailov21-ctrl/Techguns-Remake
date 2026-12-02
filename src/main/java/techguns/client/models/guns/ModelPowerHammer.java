@@ -332,14 +332,8 @@ public class ModelPowerHammer extends ModelMultipart {
 			Shape39.render(scale);
 			Shape40.render(scale);
 		} else {
-			float headProgress =0.0f;
-			if (fireProgress>0.0f) {
-				headProgress = fireProgress;
-			}
-			if(headProgress>0.5f) {
-				headProgress=1f-headProgress;
-			}
-			if (transformType==transformType.GUI|| transformType==transformType.FIXED || transformType==transformType.GROUND) {
+			float headProgress = 0.25F * (1F - (float)Math.cos(2.0 * Math.PI * fireProgress));
+            if (transformType==transformType.GUI|| transformType==transformType.FIXED || transformType==transformType.GROUND) {
 				headProgress=0.25f;
 			}
 			

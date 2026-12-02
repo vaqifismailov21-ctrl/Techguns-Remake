@@ -1,0 +1,31 @@
+{
+  "type": "techguns:blueprint_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "WEW",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "C": {
+      "item": "techguns:plant_casing"
+    },
+    "W": {
+      "tag": "forge:wires/copper"
+    },
+    "E": {
+      "item": "techguns:electricengine"
+    },
+    "B": {
+      "tag": "forge:circuits/basic"
+    }
+  },
+  "result": {
+    "item": "techguns:wind_plant",
+    "count": 1
+  },
+  "blueprint": "power_plants"
+}

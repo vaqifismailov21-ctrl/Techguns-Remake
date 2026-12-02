@@ -31,20 +31,18 @@ public final class Techguns {
         @Override public void fillItemList(net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> items) {
             TabOutput output = items::add;
                         TGItems.SHARED_ITEMS.forEach((id, item) -> { if (TGItems.enabled(id)) output.accept(item.get()); });
-                        output.accept(TGItems.RAD_AWAY.get()); output.accept(TGItems.RAD_PILLS.get());
+                        output.accept(TGItems.BLUEPRINT_GENERATORS.get());output.accept(TGItems.BLUEPRINT_POWER_PLANTS.get());output.accept(TGItems.BLUEPRINT_REACTORS.get());
+                        output.accept(TGItems.RAD_AWAY.get()); output.accept(TGItems.RAD_PILLS.get()); output.accept(TGItems.BANDAGES.get()); output.accept(TGItems.MEDKIT.get());
                         TGArmors.SHIELDS.values().forEach(item -> output.accept(item.get()));
                         TGuns.guns().forEach(gun -> output.accept(gun.get().getDefaultInstance()));
                         output.accept(TGuns.stielgranate.get());output.accept(TGuns.fraggrenade.get());
                         output.accept(TGSteelTools.COMBAT_KNIFE.get());output.accept(TGSteelTools.CROWBAR.get());
                         TGEquipment.ARMOR.values().forEach(item->output.accept(item.get()));
                         TGAccessories.ITEMS.values().forEach(item->output.accept(item.get()));
-                        TGMachines.ITEMS.values().forEach(item->output.accept(item.get()));
+                        TGMachines.ITEMS.forEach((kind,item)->{if(kind!=techguns.machines.MachineKind.FABRICATOR&&kind!=techguns.machines.MachineKind.REACTION)output.accept(item.get());});
                         output.accept(TGTurrets.ITEM.get());
-                        TGOreDrill.ITEMS.values().forEach(item->output.accept(item.get()));
                         TGBenches.ITEMS.values().forEach(item->output.accept(item.get()));
-                        output.accept(TGFabricator.HOUSING_ITEM.get());output.accept(TGFabricator.GLASS_ITEM.get());
-                        output.accept(TGFabricator.REACTION_HOUSING_ITEM.get());output.accept(TGFabricator.REACTION_GLASS_ITEM.get());
-                        output.accept(TGFluids.ACID_BUCKET.get());output.accept(TGFluids.OIL_BUCKET.get());output.accept(techguns.power.PowerBlocks.FUEL_GENERATOR_ITEM.get());output.accept(techguns.power.PowerBlocks.LIQUID_GENERATOR_ITEM.get());output.accept(techguns.power.PowerBlocks.SOLAR_PANEL_ITEM.get());output.accept(techguns.power.PowerBlocks.ENERGY_CELL_ITEM.get());
+                        output.accept(TGFluids.ACID_BUCKET.get());output.accept(TGFluids.OIL_BUCKET.get());techguns.power.PowerBlocks.singleBlockTabItems().forEach(item->output.accept(item.get()));
                         output.accept(TGDoors.BUNKER_ITEM.get());TGDoors.ITEMS.forEach(item->output.accept(item.get()));
                         TGDecorations.ITEMS.values().forEach(item->output.accept(item.get()));
                         output.accept(TGCharges.TNT_ITEM.get());output.accept(TGCharges.ADVANCED_ITEM.get());
@@ -55,6 +53,20 @@ public final class Techguns {
                         var patchouliBook = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("patchouli", "guide_book"));
                         if (patchouliBook != null && patchouliBook != net.minecraft.world.item.Items.AIR) patchouliBook.fillItemCategory(this, items);
                             }
+    };
+    /** Second tab: every block of the multiblock machines and power plants, so they are easy to find. */
+    public static final CreativeModeTab MULTIBLOCK_TAB = new CreativeModeTab("techguns_multiblocks") {
+        @Override public net.minecraft.world.item.ItemStack makeIcon() { return techguns.power.plant.PlantBlocks.FUSION_ITEM.get().getDefaultInstance(); }
+        @Override public void fillItemList(net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> items) {
+            TabOutput output = items::add;
+            output.accept(TGMachines.ITEMS.get(techguns.machines.MachineKind.FABRICATOR).get());
+            output.accept(TGFabricator.HOUSING_ITEM.get());output.accept(TGFabricator.GLASS_ITEM.get());
+            output.accept(TGMachines.ITEMS.get(techguns.machines.MachineKind.REACTION).get());
+            output.accept(TGFabricator.REACTION_HOUSING_ITEM.get());output.accept(TGFabricator.REACTION_GLASS_ITEM.get());
+            TGOreDrill.ITEMS.values().forEach(item->output.accept(item.get()));
+            techguns.power.plant.PlantBlocks.tabItems().forEach(item->output.accept(item.get()));
+            output.accept(techguns.power.wire.WireBlocks.TRANSFORMER_ITEM.get());output.accept(techguns.power.wire.WireBlocks.PYLON_ITEM.get());
+        }
     };
     @FunctionalInterface private interface TabOutput {
         void add(net.minecraft.world.item.ItemStack stack);
@@ -82,6 +94,7 @@ public final class Techguns {
         TGTurrets.init(bus);
         TGOreDrill.init();
         techguns.power.PowerBlocks.init();
+        techguns.fluids.FluidPipes.init();
         bus.addListener(TGNpcs::attributes);
         TGItems.ITEMS.register(bus);
         TGSounds.SOUNDS.register(bus);
@@ -98,7 +111,7 @@ public final class Techguns {
         bus.addListener(TGConfig::onConfigEvent);
         bus.addListener(this::commonSetup);
         bus.addListener(this::registerCapabilities);
-        LOGGER.info("Techguns fresh port: incomplete development build for Minecraft 1.20.1");
+        LOGGER.info("Techguns for Minecraft 1.19.2 (Forge)");
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

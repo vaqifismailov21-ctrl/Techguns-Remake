@@ -143,7 +143,7 @@ public class GunAnimation {
 		@Override
 		public void apply(PoseStack pose, float f, boolean mirror) {
 			//System.out.printf("Rotate: angle = %.3f, x/y/z= %.3f/%.3f/%.2f\n", angle, x, y, z));
-			pose.mulPose(techguns.util.MathCompat.axis((float) Math.toRadians(f*angle), techguns.util.MathCompat.norm(new Vector3f(x, mirror ? -y : y, mirror ? -z : z))));
+			pose.mulPose(techguns.util.M.axis((float) Math.toRadians(f*angle), techguns.util.M.norm(new Vector3f(x, mirror ? -y : y, mirror ? -z : z))));
 		}		
 	}	
 	

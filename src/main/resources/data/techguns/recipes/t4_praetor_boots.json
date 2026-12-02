@@ -1,0 +1,22 @@
+{
+  "type": "techguns:copy_nbt",
+  "pattern": [
+    "i i",
+    "sfs"
+  ],
+  "key": {
+    "i": {
+      "item": "techguns:reinforced_electric_engine"
+    },
+    "s": {
+      "item": "techguns:platepowerdoom"
+    },
+    "f": {
+      "item": "techguns:t3_miner_boots"
+    }
+  },
+  "result": {
+    "item": "techguns:t4_praetor_boots",
+    "count": 1
+  }
+}

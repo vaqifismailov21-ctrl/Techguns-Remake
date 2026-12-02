@@ -1,0 +1,58 @@
+{
+  "name": "Ядерный реактор",
+  "icon": "techguns:fission_reactor",
+  "category": "techguns:power",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Куб 3x3x3 из $(item)корпусов$(), в серединах сторон можно $(item)реакторное стекло$(), центр пустой. Контроллер — посередине передней стороны. $(thing)ПКМ по контроллеру$() — собрать, потом ПКМ открывает окно."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Ядерный реактор",
+      "multiblock": {
+        "mapping": {
+          "0": "techguns:fission_reactor[facing=west]",
+          "C": "techguns:plant_casing",
+          "G": "techguns:plant_glass"
+        },
+        "pattern": [
+          [
+            "CCC",
+            "CGC",
+            "CCC"
+          ],
+          [
+            "CGC",
+            "0_G",
+            "CGC"
+          ],
+          [
+            "CCC",
+            "CGC",
+            "CCC"
+          ]
+        ]
+      },
+      "enable_visualize": true
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Сжигает $(item)ядерные микрореакторы$(): $(thing)3000 FE/т$(), каждый даёт в три раза больше энергии, чем в маленьком генераторе. Без $(thing)воды$() не работает: на охлаждение уходит 10 мВ/т. Заливай ведром прямо в любой блок собранного реактора (в контроллер можно и до сборки) или подведи трубу. Кончится вода — реактор встанет. Рядом фонит радиацией.",
+      "title": "Работа"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "techguns:fission_reactor"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "techguns:plant_casing"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "techguns:plant_glass"
+    }
+  ]
+}

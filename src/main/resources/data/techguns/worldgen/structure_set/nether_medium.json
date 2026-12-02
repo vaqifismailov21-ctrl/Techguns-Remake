@@ -11,11 +11,23 @@
     {
       "structure": "techguns:nether_orecluster_castle",
       "weight": 1
+    },
+    {
+      "structure": "techguns:nether_building",
+      "weight": 1
+    },
+    {
+      "structure": "techguns:nether_submarine",
+      "weight": 1
+    },
+    {
+      "structure": "techguns:nether_orecluster_medium",
+      "weight": 1
     }
   ],
   "placement": {
     "type": "techguns:legacy_grid",
-    "grid": "medium",
+    "grid": "nether_medium",
     "salt": 1729340
   }
 }

@@ -26,7 +26,7 @@ public final class LegacyObjModel extends ModelMultipart {
                         case "vt" -> uvs.add(new float[]{Float.parseFloat(a[1]),Float.parseFloat(a[2])});
                         case "f" -> {
                             var first=positions.get(index(a[1].split("/",-1)[0],positions.size()));var second=positions.get(index(a[2].split("/",-1)[0],positions.size()));var third=positions.get(index(a[3].split("/",-1)[0],positions.size()));
-                            var faceNormal=techguns.util.MathCompat.cross(new com.mojang.math.Vector3f(second[0]-first[0],second[1]-first[1],second[2]-first[2]),third[0]-first[0],third[1]-first[1],third[2]-first[2]);if(techguns.util.MathCompat.lengthSquared(faceNormal)>1e-12f)faceNormal.normalize();else faceNormal.set(0,1,0);
+                            var faceNormal=techguns.util.M.cross(new com.mojang.math.Vector3f(second[0]-first[0],second[1]-first[1],second[2]-first[2]),third[0]-first[0],third[1]-first[1],third[2]-first[2]);if(techguns.util.M.lengthSquared(faceNormal)>1e-12f)faceNormal.normalize();else faceNormal.set(0,1,0);
                             // OBJ faces are triangulated into degenerate quads for the entity buffer format.
                             for(int i=2;i<a.length-1;i++)for(var index:new String[]{a[1],a[i],a[i+1],a[i+1]}) {
                                 var indices=index.split("/",-1);var p=positions.get(index(indices[0],positions.size()));var uv=indices.length>1&&!indices[1].isEmpty()?uvs.get(index(indices[1],uvs.size())):new float[]{0,0};var n=indices.length>2&&!indices[2].isEmpty()?normals.get(index(indices[2],normals.size())):new float[]{faceNormal.x(),faceNormal.y(),faceNormal.z()};

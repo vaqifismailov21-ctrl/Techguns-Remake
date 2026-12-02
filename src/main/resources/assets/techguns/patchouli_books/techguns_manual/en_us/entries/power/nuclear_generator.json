@@ -1,0 +1,58 @@
+{
+  "name": "Fission Reactor",
+  "icon": "techguns:fission_reactor",
+  "category": "techguns:power",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A 3x3x3 cube of $(item)casings$(), $(item)reactor glass$() allowed in the middle of each side, the centre empty. The controller in the middle of the front. $(thing)Right-click the controller$() to assemble, then to open it."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Fission Reactor",
+      "multiblock": {
+        "mapping": {
+          "0": "techguns:fission_reactor[facing=west]",
+          "C": "techguns:plant_casing",
+          "G": "techguns:plant_glass"
+        },
+        "pattern": [
+          [
+            "CCC",
+            "CGC",
+            "CCC"
+          ],
+          [
+            "CGC",
+            "0_G",
+            "CGC"
+          ],
+          [
+            "CCC",
+            "CGC",
+            "CCC"
+          ]
+        ]
+      },
+      "enable_visualize": true
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Burns $(item)nuclear micro reactors$(): $(thing)3000 FE/t$(), each gives three times the energy it gives in the small generator. It does not run without $(thing)water$(): cooling takes 10 mB/t. Pour it with a bucket into any block of the assembled reactor (into the controller even before assembly) or connect a pipe. Out of water, the reactor stops. Radiation around it while running.",
+      "title": "Operation"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "techguns:fission_reactor"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "techguns:plant_casing"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "techguns:plant_glass"
+    }
+  ]
+}

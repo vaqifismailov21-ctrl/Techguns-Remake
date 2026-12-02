@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "techguns:ingotcopper"
+    "techguns:ingotcopper",
+    "minecraft:copper_ingot"
   ]
 }

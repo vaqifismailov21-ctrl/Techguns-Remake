@@ -105,4 +105,13 @@ public class GuiGraphics {
         RenderSystem.enableScissor((int) (x1 * scale), (int) (window.getHeight() - y2 * scale), Math.max(0, (int) ((x2 - x1) * scale)), Math.max(0, (int) ((y2 - y1) * scale)));
     }
     public void disableScissor() { RenderSystem.disableScissor(); }
+    /** Vertical gradient, drawn row by row (1.19.2 has it only as a protected GuiComponent method). */
+    public void fillGradient(int x1, int y1, int x2, int y2, int top, int bottom) {
+        int h = Math.max(1, y2 - y1);
+        for (int i = 0; i < h; i++) { float t = h == 1 ? 0 : i / (float) (h - 1); fill(x1, y1 + i, x2, y1 + i + 1, lerpColour(top, bottom, t)); }
+    }
+    private static int lerpColour(int a, int b, float t) {
+        int r = 0; for (int s = 0; s < 32; s += 8) { int ca = a >>> s & 255, cb = b >>> s & 255; r |= (Math.round(ca + (cb - ca) * t) & 255) << s; } return r;
+    }
+    public void renderTooltip(Font font, List<? extends Component> lines, java.util.Optional<?> image, int x, int y) { if (screen() != null) screen().renderComponentTooltip(pose, new java.util.ArrayList<Component>(lines), x, y); }
 }

@@ -52,6 +52,8 @@ public final class DeathEffects {
     @SuppressWarnings({"rawtypes","unchecked"})
     @SubscribeEvent(priority=EventPriority.HIGH) public static void render(RenderLivingEvent.Pre event){
         var entity=event.getEntity();var state=active.get(entity.getUUID());if(state==null||!TGConfig.cl_enableDeathFX)return;
+        // a respawned player keeps its UUID; never hide a different or living entity
+        if(state.entity!=entity||!entity.isDeadOrDying())return;
         if(state.type==DeathType.GORE){if(TGConfig.cl_enableDeathFX_Gore)event.setCanceled(true);return;}
         event.setCanceled(true);var renderer=event.getRenderer();EntityModel model=renderer.getModel();float partial=event.getPartialTick();
         float progress=Mth.clamp((entity.deathTime+partial)/20F,0,1),color=1-progress*progress,alpha=(1-progress)*(1-progress);
@@ -110,7 +112,7 @@ public final class DeathEffects {
     private static final class Gib extends Particle {
         final MeshSnapshot mesh;final ResourceLocation texture;final int blood;final com.mojang.math.Vector3f axis;boolean landed;
         Gib(LivingEntity entity,MeshSnapshot mesh,ResourceLocation texture,Vec3 position,Vec3 velocity,int blood){
-            super((net.minecraft.client.multiplayer.ClientLevel)entity.level,position.x,position.y,position.z);this.mesh=mesh;this.texture=texture;this.blood=blood;xd=velocity.x;yd=velocity.y;zd=velocity.z;gravity=.03F;lifetime=75+random.nextInt(50);hasPhysics=true;setSize(.1F,.1F);axis=techguns.util.MathCompat.norm(new com.mojang.math.Vector3f(random.nextFloat(),random.nextFloat(),random.nextFloat()));
+            super((net.minecraft.client.multiplayer.ClientLevel)entity.level,position.x,position.y,position.z);this.mesh=mesh;this.texture=texture;this.blood=blood;xd=velocity.x;yd=velocity.y;zd=velocity.z;gravity=.03F;lifetime=75+random.nextInt(50);hasPhysics=true;setSize(.1F,.1F);axis=techguns.util.M.norm(new com.mojang.math.Vector3f(random.nextFloat(),random.nextFloat(),random.nextFloat()));
         }
         @Override public ParticleRenderType getRenderType(){return ParticleRenderType.CUSTOM;}
         @Override public void tick(){
@@ -118,7 +120,7 @@ public final class DeathEffects {
             if(!landed)WeaponEffects.spawnColored("GoreTrailFX_Blood",new Vec3(x,y,z),Vec3.ZERO,.6F,blood);
         }
         @Override public void render(com.mojang.blaze3d.vertex.VertexConsumer unused,net.minecraft.client.Camera camera,float partial){
-            var mc=Minecraft.getInstance();if(mc.level!=level)return;var pose=new PoseStack();var eye=camera.getPosition();pose.translate(Mth.lerp(partial,xo,x)-eye.x,Mth.lerp(partial,yo,y)-eye.y,Mth.lerp(partial,zo,z)-eye.z);pose.mulPose(techguns.util.MathCompat.axis((age+partial)*.15F,axis));pose.translate(-mesh.centerX(),-mesh.centerY(),-mesh.centerZ());
+            var mc=Minecraft.getInstance();if(mc.level!=level)return;var pose=new PoseStack();var eye=camera.getPosition();pose.translate(Mth.lerp(partial,xo,x)-eye.x,Mth.lerp(partial,yo,y)-eye.y,Mth.lerp(partial,zo,z)-eye.z);pose.mulPose(techguns.util.M.axis((age+partial)*.15F,axis));pose.translate(-mesh.centerX(),-mesh.centerY(),-mesh.centerZ());
             float alpha=Mth.clamp((lifetime-age-partial)/10,0,1);var buffers=mc.renderBuffers().bufferSource();var type=RenderType.entityTranslucent(texture);mesh.render(pose,buffers.getBuffer(type),getLightColor(partial),OverlayTexture.NO_OVERLAY,1,1,1,alpha);buffers.endBatch(type);
         }
     }

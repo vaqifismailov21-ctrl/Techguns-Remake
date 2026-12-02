@@ -1,8 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "techguns:blueprint_shaped",
   "category": "misc",
   "pattern": [
-    "PBP",
+    "PUP",
     "MGM",
     "PCP"
   ],
@@ -10,8 +10,8 @@
     "P": {
       "tag": "forge:plates/steel"
     },
-    "B": {
-      "item": "minecraft:bucket"
+    "U": {
+      "item": "techguns:pumpmechanism"
     },
     "M": {
       "item": "techguns:mechanicalpartsiron"
@@ -26,5 +26,6 @@
   "result": {
     "item": "techguns:liquid_generator",
     "count": 1
-  }
+  },
+  "blueprint": "generators"
 }

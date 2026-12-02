@@ -1,0 +1,31 @@
+{
+  "type": "techguns:blueprint_shaped",
+  "category": "misc",
+  "pattern": [
+    "LUL",
+    "CEC",
+    "LRL"
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:plates/lead"
+    },
+    "U": {
+      "item": "techguns:pumpmechanism"
+    },
+    "C": {
+      "item": "techguns:plant_casing"
+    },
+    "E": {
+      "tag": "forge:circuits/elite"
+    },
+    "R": {
+      "tag": "forge:ingots/uranium_enriched"
+    }
+  },
+  "result": {
+    "item": "techguns:fission_reactor",
+    "count": 1
+  },
+  "blueprint": "reactors"
+}

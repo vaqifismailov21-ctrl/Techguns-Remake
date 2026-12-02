@@ -13,6 +13,7 @@ import techguns.world.*;
 /** World blocks are independent of generation switches, so existing saves retain their blocks. */
 public final class TGWorld {
     public static final Map<OreKind,RegistryObject<Block>> ORES=new EnumMap<>(OreKind.class);
+    public static final Map<OreKind,RegistryObject<Block>> DEEP_ORES=new EnumMap<>(OreKind.class);
     public static final Map<ClusterKind,RegistryObject<Block>> CLUSTERS=new EnumMap<>(ClusterKind.class);
     public static final Map<MilitaryCrateKind,RegistryObject<Block>> CRATES=new EnumMap<>(MilitaryCrateKind.class);
     public static final Map<String,RegistryObject<Item>> ITEMS=new LinkedHashMap<>();
@@ -26,6 +27,7 @@ public final class TGWorld {
     public static final RegistryObject<net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType<techguns.world.structures.LegacyGridPlacement>> GRID_PLACEMENT=STRUCTURE_PLACEMENTS.register("legacy_grid",()->()->techguns.world.structures.LegacyGridPlacement.CODEC);
     public static final DeferredRegister<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> STRUCTURE_PIECES=DeferredRegister.create(net.minecraft.core.Registry.STRUCTURE_PIECE_REGISTRY,Techguns.MODID);
     public static final RegistryObject<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PLANNED_PIECE=STRUCTURE_PIECES.register("source_plan",()->techguns.world.structures.PlannedStructurePiece::new);
+    public static final RegistryObject<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> SITE_MARKER=STRUCTURE_PIECES.register("site_marker",()->techguns.world.structures.SiteMarkerPiece::new);
     public static final DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraftforge.common.world.BiomeModifier>> BIOME_MODIFIERS=DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS,Techguns.MODID);
     public static final DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraftforge.common.world.StructureModifier>> STRUCTURE_MODIFIERS=DeferredRegister.create(ForgeRegistries.Keys.STRUCTURE_MODIFIER_SERIALIZERS,Techguns.MODID);
     public static final RegistryObject<com.mojang.serialization.Codec<techguns.world.structures.ConfigStructureModifier>> CONFIG_STRUCTURE_MODIFIER=STRUCTURE_MODIFIERS.register("config",()->techguns.world.structures.ConfigStructureModifier.CODEC);
@@ -41,6 +43,17 @@ public final class TGWorld {
         for(var kind:OreKind.values()){
             var block=TGWeaponBlocks.BLOCKS.register(kind.id(),()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE).strength(kind.hardness,2).lightLevel(s->kind.light)));
             ORES.put(kind,block);
+            if (kind != OreKind.COPPER) {
+                String id = "deepslate_" + kind.id();
+                var deep = TGWeaponBlocks.BLOCKS.register(id, () -> new Block(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_IRON_ORE)
+                        .strength(kind.hardness + 1.5F, 2).lightLevel(state -> kind.light)));
+                DEEP_ORES.put(kind, deep);
+                ITEMS.put(id, TGItems.ITEMS.register(id, () -> new BlockItem(deep.get(), new Item.Properties())));
+            }
+            if (kind == OreKind.TIN || kind == OreKind.LEAD) {
+                String rawId = kind == OreKind.TIN ? "raw_tin" : "raw_lead";
+                ITEMS.put(rawId, TGItems.ITEMS.register(rawId, () -> new Item(new Item.Properties())));
+            }
             ITEMS.put(kind.id(),TGItems.ITEMS.register(kind.id(),()->new BlockItem(block.get(),new Item.Properties())));
         }
         for(var kind:ClusterKind.values()){
@@ -60,9 +73,8 @@ public final class TGWorld {
     private static void spawnPlacements(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event){
         event.register(DUMMY.get(),net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,(type,level,reason,pos,random)->{
             if(level.getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL)return false;
-            if(level.getBrightness(net.minecraft.world.level.LightLayer.SKY,pos)>random.nextInt(32))return false;
-            int light=level.getMaxLocalRawBrightness(pos,level.getLevel().isThundering()?10:level.getSkyDarken());
-            return light<=random.nextInt(8)&&net.minecraft.world.entity.Mob.checkMobSpawnRules(type,level,reason,pos,random);
+            // vanilla monster darkness rule: no spawns in torch or lamp light, so lit houses and bases stay free of NPCs
+            return net.minecraft.world.entity.monster.Monster.isDarkEnoughToSpawn(level,pos,random)&&net.minecraft.world.entity.Mob.checkMobSpawnRules(type,level,reason,pos,random);
         },net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
     private TGWorld(){}

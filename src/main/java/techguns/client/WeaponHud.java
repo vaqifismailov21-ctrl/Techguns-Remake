@@ -24,12 +24,37 @@ import techguns.util.InventoryUtil;
 public final class WeaponHud {
     private static final ResourceLocation CROSSHAIRS = new ResourceLocation("techguns", "textures/gui/tg_crosshairs.png");
     private static final ResourceLocation INVENTORY = techguns.client.gui.TGPlayerInventoryScreen.TEXTURE;
+    private static final ResourceLocation LOCK_ON = new ResourceLocation("techguns", "textures/gui/crosshairs.png");
+    /** Original TGGuiEvents lock-on reticle of guided launchers: closing corners, then the blinking locked frame and the target name. */
+    private static boolean lockOn(techguns.client.gui.compat.GuiGraphics graphics,Minecraft game,GenericGun gun) {
+        var state=techguns.capabilities.TGExtendedPlayer.find(game.player).orElse(null);
+        if(gun.getLockOnTicks()<=0||state==null||state.lockOnEntity==null||state.lockOnTicks<=0)return false;
+        float progress=Math.min(1f,state.lockOnTicks/(float)gun.getLockOnTicks());
+        int x=graphics.guiWidth()/2,y=graphics.guiHeight()/2;
+        graphics.flush();RenderSystem.disableBlend();
+        int offset=(int)(Math.max(0f,(1f-progress)*16f))+5;
+        graphics.blit(LOCK_ON,x-offset-3,y-offset-3,0,0,7,7);
+        graphics.blit(LOCK_ON,x+offset-3,y-offset-3,7,0,7,7);
+        graphics.blit(LOCK_ON,x-offset-3,y+offset-3,14,0,7,7);
+        graphics.blit(LOCK_ON,x+offset-3,y+offset-3,21,0,7,7);
+        graphics.blit(LOCK_ON,x,y,0,0,1,1);
+        String name=state.lockOnEntity.getName().getString();
+        if(progress<1f) graphics.drawString(game.font,"Locking... : "+name,x+2,y+10,0xFFFFFFFF,false);
+        else {
+            graphics.blit(LOCK_ON,x-6,y-6,28,0,13,13);
+            if(net.minecraft.Util.getMillis()/250%2==0)graphics.blit(LOCK_ON,x-9,y-9,41,0,19,19);
+            graphics.drawString(game.font,"Locked On: "+name,x+2,y+10,0xFFFF0000,false);
+        }
+        graphics.flush();RenderSystem.enableBlend();
+        return true;
+    }
     @SubscribeEvent public static void crosshair(RenderGuiOverlayEvent.Pre event) {
         var game = Minecraft.getInstance();
         if (!event.getOverlay().id().equals(VanillaGuiOverlay.CROSSHAIR.id()) || game.player == null || game.player.isSpectator()
                 || !game.options.getCameraType().isFirstPerson() || !(game.player.getMainHandItem().getItem() instanceof GenericGun gun)) return;
         var style=gun.getCrossHairStyle();
         if(ClientZoom.isZoomed(game.player,gun)&&techguns.client.render.item.GunItemRenderer.get().hasScope(gun)) {event.setCanceled(true);return;}
+        if(lockOn(new techguns.client.gui.compat.GuiGraphics(event.getPoseStack()),game,gun)) {event.setCanceled(true);return;}
         if(style==techguns.items.guns.EnumCrosshairStyle.VANILLA) return;
         event.setCanceled(true);
         var graphics = new techguns.client.gui.compat.GuiGraphics(event.getPoseStack());
@@ -87,12 +112,12 @@ public final class WeaponHud {
         var state = TGExtendedPlayer.find(game.player).orElse(null);
         if(state==null) return;
         var graphics = new techguns.client.gui.compat.GuiGraphics(event.getPoseStack());
-        boolean held = drawAmmo(graphics, game.player.getMainHandItem(), 0, state);
-        if(techguns.api.guns.GunManager.canUseOffhand(game.player)) held |= drawAmmo(graphics, game.player.getOffhandItem(), -12, state);
+        boolean held = drawAmmo(graphics, game.player.getMainHandItem(), 0, state, false);
+        if(techguns.api.guns.GunManager.canUseOffhand(game.player)) held |= drawAmmo(graphics, game.player.getOffhandItem(), techguns.TGConfig.cl_enableLegacyHud ? -12 : 0, state, true);
         if (held && state.showTGHudElements)
             graphics.blit(INVENTORY, graphics.guiWidth()-10, graphics.guiHeight()-32, 242+7*(state.enableSafemode ? 1 : 0),14,7,7);
     }
-    private static boolean drawAmmo(GuiGraphics graphics, ItemStack stack, int offsetY, TGExtendedPlayer state) {
+    private static boolean drawAmmo(GuiGraphics graphics, ItemStack stack, int offsetY, TGExtendedPlayer state, boolean offhand) {
         if (!(stack.getItem() instanceof GenericGun gun)) return false;
         var game = Minecraft.getInstance(); var inventory = game.player.getInventory().items;
         var extra = state.tg_inventory.inventory;
@@ -103,9 +128,47 @@ public final class WeaponHud {
             if(gun.getAmmoCount()>1) available/=gun.getAmmoCount();
             if (available > count) count = available; // Original uses max for multiple components.
         }
-        String text = gun.getAmmoDisplayCount(stack) + "/" + gun.getClipDisplayCount() + ChatFormatting.YELLOW + "x" + count;
-        graphics.drawString(game.font, text, graphics.guiWidth()+1-text.length()*6,
-                graphics.guiHeight()-game.font.lineHeight-2+offsetY, 0xFFFFFFFF, false);
+        var ammo = gun.getAmmoType().getAmmo(gun.getCurrentAmmoVariant(stack));
+        var icon = techguns.client.hud.AmmoIcons.of(ammo.length > 0 ? ammo[0] : ItemStack.EMPTY);
+        if (icon == null) return true; // Techguns CE draws no counter for ammo without a picture
+        if (techguns.TGConfig.cl_enableLegacyHud) {
+            String text = gun.getAmmoDisplayCount(stack) + "/" + gun.getClipDisplayCount() + ChatFormatting.YELLOW + "x" + count;
+            graphics.drawString(game.font, text, graphics.guiWidth()+1-text.length()*6,
+                    graphics.guiHeight()-game.font.lineHeight-2+offsetY, 0xFFFFFFFF, false);
+            return true;
+        }
+        // Techguns CE ammo HUD: ammo text, its ammo picture beside it and the magazine count below, sized for the GUI scale.
+        // CE sized it in screen pixels for a 1080p window (4 px per font pixel); keep that share of the window height,
+        // so a small or resized window gets a proportionally smaller counter instead of the same huge one
+        float pixels = 4F * game.getWindow().getHeight() / 1080F;
+        float factor = Math.max(0.5F, pixels / Math.max(1, (int) game.getWindow().getGuiScale()));
+        float textScale = techguns.TGConfig.cl_ammoTextScale * factor, iconScale = techguns.TGConfig.cl_ammoIconScale * factor, magScale = techguns.TGConfig.cl_ammoMagTextScale * factor;
+        int marginRight = (int) (techguns.TGConfig.cl_hudMarginRight * factor), marginBottom = techguns.TGConfig.cl_hudMarginBottom;
+        int iconGap = (int) (techguns.TGConfig.cl_iconTextGap * factor), magGap = (int) (techguns.TGConfig.cl_textMagGap * factor);
+        String ammoText = gun.getAmmoDisplayCount(stack) + "/" + gun.getClipDisplayCount(), fullText = gun.getClipDisplayCount() + "/" + gun.getClipDisplayCount();
+        String magText = ChatFormatting.YELLOW + "x" + count;
+        int textWidth = Math.round(game.font.width(ammoText) * textScale), maxTextWidth = Math.round(game.font.width(fullText) * textScale);
+        int textHeight = Math.round(game.font.lineHeight * textScale), magWidth = Math.round(game.font.width(magText) * magScale);
+        float iconWidth = icon.width * iconScale, iconHeight = icon.height * iconScale;
+        // the counter sits level with the hotbar: centred on its 22 px band, the magazine count still inside the screen
+        int magHeight = Math.round(game.font.lineHeight * magScale), blockHeight = textHeight + magGap + magHeight;
+        int textY = Math.min(graphics.guiHeight() - 11 - blockHeight / 2, graphics.guiHeight() - 1 - blockHeight) - marginBottom + offsetY;
+        int iconY = Math.round(textY + textHeight / 2 - iconHeight / 2F), magY = textY + textHeight + magGap;
+        int textX, iconX, magX;
+        if (!offhand) {
+            int right = graphics.guiWidth() - marginRight;
+            textX = right - textWidth; iconX = Math.round(right - maxTextWidth - iconGap - iconWidth); magX = right - magWidth;
+        } else {
+            textX = marginRight; iconX = Math.round(marginRight + maxTextWidth + iconGap); magX = marginRight;
+        }
+        // a window too narrow to fit it beside the hotbar gets the counter just above the hotbar instead
+        int hotbarRight = graphics.guiWidth() / 2 + 91, hotbarLeft = graphics.guiWidth() / 2 - 91;
+        boolean overlaps = !offhand ? Math.min(textX, iconX) < hotbarRight + 2 : Math.max(textX + maxTextWidth, Math.round(iconX + iconWidth)) > hotbarLeft - 2;
+        if (overlaps) { int lift = graphics.guiHeight() - 24 - (magY + Math.round(game.font.lineHeight * magScale)); if (lift < 0) { textY += lift; iconY += lift; magY += lift; } }
+        var pose = graphics.pose();
+        pose.pushPose(); pose.translate(textX, textY, 0); pose.scale(textScale, textScale, 1); graphics.drawString(game.font, ammoText, 0, 0, 0xFFFFFFFF, true); pose.popPose();
+        pose.pushPose(); pose.translate(iconX, iconY, 0); pose.scale(iconScale, iconScale, 1); RenderSystem.enableBlend(); icon.draw(graphics, 0, 0); RenderSystem.disableBlend(); pose.popPose();
+        pose.pushPose(); pose.translate(magX, magY, 0); pose.scale(magScale, magScale, 1); graphics.drawString(game.font, magText, 0, 0, 0xFFFFFFFF, true); pose.popPose();
         return true;
     }
     private WeaponHud() {}

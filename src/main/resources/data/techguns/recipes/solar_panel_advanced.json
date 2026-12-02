@@ -1,0 +1,31 @@
+{
+  "type": "techguns:blueprint_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "SCS",
+    "PWP"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:glass"
+    },
+    "S": {
+      "item": "techguns:solar_panel"
+    },
+    "C": {
+      "item": "techguns:circuitboard"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "W": {
+      "tag": "forge:wires/gold"
+    }
+  },
+  "result": {
+    "item": "techguns:solar_panel_advanced",
+    "count": 1
+  },
+  "blueprint": "power_plants"
+}

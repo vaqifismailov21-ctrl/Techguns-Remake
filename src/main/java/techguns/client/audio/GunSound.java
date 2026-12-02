@@ -18,13 +18,21 @@ public final class GunSound extends AbstractTickableSoundInstance {
         super(sound, SoundSource.PLAYERS, RandomSource.create());
         this.entity = entity;
         this.moving = moving;
-        this.volume = volume;
+        this.volume = ownPlayer ? volume : Math.min(volume, 1F);
         this.pitch = pitch;
         // A world source at the listener crosses ears as the camera moves between sound updates.
         // Keep own weapon audio centred in listener space; other shooters remain positional.
         relative = ownPlayer;
         attenuation = ownPlayer ? Attenuation.NONE : Attenuation.LINEAR;
         updatePosition();
+    }
+
+    @Override public float getVolume() {
+        float gain = super.getVolume();
+        if (relative) return gain;
+        var listener = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        double distance = listener.distanceTo(new net.minecraft.world.phys.Vec3(x, y, z));
+        return gain * (float)Math.max(0, 1 - distance / 48);
     }
 
     private void updatePosition() {

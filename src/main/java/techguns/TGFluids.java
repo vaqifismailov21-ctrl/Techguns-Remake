@@ -23,15 +23,15 @@ public final class TGFluids {
     /**
      * Crude oil (added at the user's request; the original only used oil fluids of other mods). Its source is named "oil",
      * so the default FluidListOilWorldspawn ("oil", "crude_oil") finds it: desert oil clusters spawn with oil pools and
-     * ore drills pump it from oil clusters. Uses the water textures, tinted black.
+     * ore drills pump it from oil clusters. Has its own dark, glossy animated textures (also shown in the bucket).
      */
     public static final RegistryObject<FluidType> OIL_TYPE=TYPES.register("oil",()->new FluidType(FluidType.Properties.create().density(900).viscosity(6000).motionScale(.007).canExtinguish(false).supportsBoating(true).fallDistanceModifier(0f).descriptionId("block.techguns.oil")
             .sound(net.minecraftforge.common.SoundActions.BUCKET_FILL,net.minecraft.sounds.SoundEvents.BUCKET_FILL).sound(net.minecraftforge.common.SoundActions.BUCKET_EMPTY,net.minecraft.sounds.SoundEvents.BUCKET_EMPTY)){
         @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions> consumer){consumer.accept(new net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions(){
-            public ResourceLocation getStillTexture(){return ResourceLocation.withDefaultNamespace("block/water_still");}
-            public ResourceLocation getFlowingTexture(){return ResourceLocation.withDefaultNamespace("block/water_flow");}
+            public ResourceLocation getStillTexture(){return new ResourceLocation("techguns","blocks/oil_still");}
+            public ResourceLocation getFlowingTexture(){return new ResourceLocation("techguns","blocks/oil_flow");}
             public ResourceLocation getOverlayTexture(){return ResourceLocation.withDefaultNamespace("block/water_overlay");}
-            public int getTintColor(){return 0xFF16120E;}
+            public int getTintColor(){return 0xFFFFFFFF;}
             public com.mojang.math.Vector3f modifyFogColor(net.minecraft.client.Camera camera,float partialTick,net.minecraft.client.multiplayer.ClientLevel level,int renderDistance,float darkenWorldAmount,com.mojang.math.Vector3f fluidFogColor){return new com.mojang.math.Vector3f(.06f,.05f,.04f);}
             public void modifyFogRender(net.minecraft.client.Camera camera,net.minecraft.client.renderer.FogRenderer.FogMode mode,float renderDistance,float partialTick,float nearDistance,float farDistance,com.mojang.blaze3d.shaders.FogShape shape){com.mojang.blaze3d.systems.RenderSystem.setShaderFogStart(0f);com.mojang.blaze3d.systems.RenderSystem.setShaderFogEnd(3f);}
         });}
@@ -45,6 +45,16 @@ public final class TGFluids {
         /** BucketItem only attaches the bucket fluid handler to its own class, not to subclasses. */
         @Override public net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(ItemStack stack,@org.jetbrains.annotations.Nullable net.minecraft.nbt.CompoundTag tag){return new net.minecraftforge.fluids.capability.wrappers.FluidBucketWrapper(stack);}
     });
+    /** Steam from the chemical laboratory; only kept in tanks, it has no block and no bucket. */
+    public static final RegistryObject<FluidType> STEAM_TYPE=TYPES.register("steam",()->new FluidType(FluidType.Properties.create().density(-1000).viscosity(200).temperature(373).lightLevel(0).canSwim(false).canDrown(false).canPushEntity(false).canExtinguish(false).descriptionId("techguns.fluid.steam")){
+        @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions> consumer){consumer.accept(new net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions(){
+            public ResourceLocation getStillTexture(){return new ResourceLocation("techguns","blocks/steam_still");}
+            public ResourceLocation getFlowingTexture(){return new ResourceLocation("techguns","blocks/steam_flow");}
+        });}
+    });
+    public static final RegistryObject<FlowingFluid> STEAM=FLUIDS.register("steam",()->new ForgeFlowingFluid.Source(steamProperties()));
+    public static final RegistryObject<FlowingFluid> STEAM_FLOWING=FLUIDS.register("flowing_steam",()->new ForgeFlowingFluid.Flowing(steamProperties()));
+    private static ForgeFlowingFluid.Properties steamProperties(){return new ForgeFlowingFluid.Properties(STEAM_TYPE,STEAM,STEAM_FLOWING);}
     private static ForgeFlowingFluid.Properties oilProperties(){return new ForgeFlowingFluid.Properties(OIL_TYPE,OIL,OIL_FLOWING).bucket(OIL_BUCKET).block(OIL_BLOCK).slopeFindDistance(2).levelDecreasePerBlock(2).tickRate(20).explosionResistance(100f);}
     private static ForgeFlowingFluid.Properties properties(){return new ForgeFlowingFluid.Properties(ACID_TYPE,ACID,ACID_FLOWING).bucket(ACID_BUCKET).block(ACID_BLOCK);}
     public static void init(IEventBus bus){net.minecraftforge.common.ForgeMod.enableMilkFluid();TYPES.register(bus);FLUIDS.register(bus);}

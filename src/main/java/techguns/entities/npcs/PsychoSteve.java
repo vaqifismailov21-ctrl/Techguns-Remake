@@ -12,6 +12,8 @@ import techguns.damagesystem.TGDamageSource;
 /** Adapted from original PsychoSteve; equipment branches and damage values are retained. */
 public class PsychoSteve extends GenericNPC {
 public PsychoSteve(EntityType<? extends GenericNPC> type,Level level){super(type,level);setTGArmorStats(5.0f, 0f);}
+    @Override protected boolean dropsGun(){return false;}
+@Override protected boolean hears(){return true;}
 public static final ResourceLocation LOOT=new ResourceLocation(Techguns.MODID,"entities/psychosteve");
 protected void addRandomArmor(int difficulty) {
 
@@ -29,6 +31,7 @@ protected void addRandomArmor(int difficulty) {
 					TGEquipment.ARMOR.get("t1_miner_boots").get(),camo));
 			
 			this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(TGuns.chainsaw.get()));
+			this.setDropChance(EquipmentSlot.MAINHAND, 0F); // the chainsaw drops from the loot table only, never twice
 
 	}
 public SoundEvent getAmbientSound() {

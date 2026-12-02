@@ -83,6 +83,42 @@
     {
       "id": "techguns:nether_orecluster_small",
       "required": false
+    },
+    {
+      "id": "techguns:factory_building_big",
+      "required": false
+    },
+    {
+      "id": "techguns:factory_big",
+      "required": false
+    },
+    {
+      "id": "techguns:train",
+      "required": false
+    },
+    {
+      "id": "techguns:nether_building",
+      "required": false
+    },
+    {
+      "id": "techguns:nether_submarine",
+      "required": false
+    },
+    {
+      "id": "techguns:nether_orecluster_medium",
+      "required": false
+    },
+    {
+      "id": "techguns:end_floating_ship",
+      "required": false
+    },
+    {
+      "id": "techguns:end_building",
+      "required": false
+    },
+    {
+      "id": "techguns:end_cluster",
+      "required": false
     }
   ]
 }

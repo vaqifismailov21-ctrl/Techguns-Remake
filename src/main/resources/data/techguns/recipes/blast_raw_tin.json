@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "tag": "forge:raw_materials/tin"
+  },
+  "result": "techguns:ingottin",
+  "experience": 0.5,
+  "cookingtime": 100
+}
