@@ -13,6 +13,7 @@ import techguns.world.*;
 /** World blocks are independent of generation switches, so existing saves retain their blocks. */
 public final class TGWorld {
     public static final Map<OreKind,RegistryObject<Block>> ORES=new EnumMap<>(OreKind.class);
+    public static final Map<OreKind,RegistryObject<Block>> DEEP_ORES=new EnumMap<>(OreKind.class);
     public static final Map<ClusterKind,RegistryObject<Block>> CLUSTERS=new EnumMap<>(ClusterKind.class);
     public static final Map<MilitaryCrateKind,RegistryObject<Block>> CRATES=new EnumMap<>(MilitaryCrateKind.class);
     public static final Map<String,RegistryObject<Item>> ITEMS=new LinkedHashMap<>();
@@ -42,6 +43,17 @@ public final class TGWorld {
         for(var kind:OreKind.values()){
             var block=TGWeaponBlocks.BLOCKS.register(kind.id(),()->new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE).strength(kind.hardness,2).lightLevel(s->kind.light)));
             ORES.put(kind,block);
+             if (kind != OreKind.COPPER) {
+                 String id = "deepslate_" + kind.id();
+                 var deep = TGWeaponBlocks.BLOCKS.register(id, () -> new Block(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_IRON_ORE)
+                         .strength(kind.hardness + 1.5F, 2).lightLevel(state -> kind.light)));
+                 DEEP_ORES.put(kind, deep);
+                 ITEMS.put(id, TGItems.ITEMS.register(id, () -> new BlockItem(deep.get(), new Item.Properties())));
+             }
+             if (kind == OreKind.TIN || kind == OreKind.LEAD) {
+                 String rawId = kind == OreKind.TIN ? "raw_tin" : "raw_lead";
+                 ITEMS.put(rawId, TGItems.ITEMS.register(rawId, () -> new Item(new Item.Properties())));
+             }
             ITEMS.put(kind.id(),TGItems.ITEMS.register(kind.id(),()->new BlockItem(block.get(),new Item.Properties())));
         }
         for(var kind:ClusterKind.values()){

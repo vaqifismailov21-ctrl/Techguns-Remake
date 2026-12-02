@@ -22,7 +22,7 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
  * the plasma goes out and has to be lit again.
  */
 public final class FusionReactor extends PlantController {
-    public static final int RATE=8000,IGNITION=2_000_000,CAPACITY=4_000_000,OUTPUT=16_000,INPUT=20_000,TANK=32_000,WATER_USE=20,WATER_TO_IGNITE=1000;
+    public static final int RATE=4000,IGNITION=2_000_000,CAPACITY=4_000_000,OUTPUT=16_000,INPUT=20_000,TANK=32_000,WATER_USE=20,WATER_TO_IGNITE=1000;
     public final FluidTank water=new FluidTank(TANK,f->f.getFluid().isSame(Fluids.WATER)){@Override protected void onContentsChanged(){setChanged();}};
     private final LazyOptional<IFluidHandler> fluids=LazyOptional.of(()->water);
     public boolean ignited;

@@ -16,12 +16,13 @@ import techguns.items.guns.GenericGun;
 
 @Mod.EventBusSubscriber(modid = Techguns.MODID, value = Dist.CLIENT)
 public final class ClientWeaponEvents {
+    public static boolean isMainTriggerHeld() { return fireMain; }
     private static boolean fireMain, fireOff;
     public static float muzzleJitterX, muzzleJitterY, muzzleJitterScale;
     @SubscribeEvent public static void mouse(InputEvent.MouseButton.Pre event) {
         var game = Minecraft.getInstance();
         if (game.player == null || game.screen != null || !game.mouseHandler.isMouseGrabbed() || game.player.isSpectator()) return;
-        boolean shootButton = boundTo(ClientModEvents.SHOOT, event.getButton()), aimButton = boundTo(ClientModEvents.AIM, event.getButton());
+        boolean shootButton = boundTo(GunControls.effective(ClientModEvents.SHOOT), event.getButton()), aimButton = boundTo(GunControls.effective(ClientModEvents.AIM), event.getButton());
         InteractionHand hand = shootButton ? InteractionHand.MAIN_HAND : aimButton ? InteractionHand.OFF_HAND : null;
         if(aimButton
                 && game.player.getMainHandItem().getItem() instanceof GenericGun aimed && aimed.canZoom()
@@ -50,11 +51,12 @@ public final class ClientWeaponEvents {
     private static boolean shootKeyDown, aimKeyDown;
     /** Fire and aim bound to keyboard keys: their presses and releases are turned into the same mouse events. */
     @SubscribeEvent public static void keyboardFire(TickEvent.ClientTickEvent event) {
+        GunControls.migrate();
         var game = Minecraft.getInstance();
         if (event.phase != TickEvent.Phase.START) return;
         boolean ingame = game.player != null && game.screen == null && game.mouseHandler.isMouseGrabbed();
-        boolean shoot = ingame && ClientModEvents.SHOOT.getKey().getType() == com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM && ClientModEvents.SHOOT.isDown();
-        boolean aim = ingame && ClientModEvents.AIM.getKey().getType() == com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM && ClientModEvents.AIM.isDown();
+        boolean shoot = ingame && GunControls.effective(ClientModEvents.SHOOT).getKey().getType() == com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM && GunControls.effective(ClientModEvents.SHOOT).isDown();
+        boolean aim = ingame && GunControls.effective(ClientModEvents.AIM).getKey().getType() == com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM && GunControls.effective(ClientModEvents.AIM).isDown();
         if (shoot != shootKeyDown) { shootKeyDown = shoot; keyAsMouse(ClientModEvents.SHOOT, shoot); }
         if (aim != aimKeyDown) { aimKeyDown = aim; keyAsMouse(ClientModEvents.AIM, aim); }
     }

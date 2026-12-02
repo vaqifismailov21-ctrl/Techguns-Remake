@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "techguns:rubberbar"
+    "techguns:rubberbar",
+    {
+      "id": "#forge:rubber",
+      "required": false
+    }
   ]
 }

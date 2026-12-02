@@ -131,7 +131,7 @@ public final class BasicGunRenderer extends RenderItemBase {
         if(first&&charge>0)pose.translate(0,0,chargeTranslation*charge);
         if(reload>0) (first?reloadAnimation:reloadThirdAnimation).play(pose,reload,left,first?reloadTranslation:reloadThirdTranslation,first?reloadAngle:reloadThirdAngle);
         // first person: the muzzle kicks up but the weapon no longer slides back towards the camera
-        else if(fire>0) recoilAnimation.play(pose,fire,left,0,first?recoilAngle:5);
+        else if(fire>0 && stack.getItem()!=TGuns.powerhammer.get()) recoilAnimation.play(pose,fire,left,0,first?recoilAngle:5);
     }
     @Override protected void renderContents(ItemDisplayContext context,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         var gun=(GenericGun)stack.getItem();var activeTexture=texture;
@@ -157,7 +157,7 @@ public final class BasicGunRenderer extends RenderItemBase {
                 if(head==1)vertices=new techguns.client.models.TintedVertexConsumer(vertices,0.9F,0.55F,1);
                 else if(head==2)vertices=new techguns.client.models.TintedVertexConsumer(vertices,0.4F,0.4F,0.4F);
             }
-            model.renderModel(pose,vertices,light,overlay,context,context.firstPerson()?Minecraft.getInstance().player:GunRenderContext.holder(),gun.getCurrentAmmo(stack),reload,part,fire,charge);
+            model.renderModel(pose,vertices,light,overlay,context,context.firstPerson()?Minecraft.getInstance().player:GunRenderContext.holder(),gun.getCurrentAmmo(stack),reload,part,ToolMotion.progress(fire,gun,context),charge);
         }
         if(context.firstPerson())FirstPersonGunArms.render(gun,context==ItemDisplayContext.FIRST_PERSON_LEFT_HAND,pose,buffers,light,fire,reload);
     }

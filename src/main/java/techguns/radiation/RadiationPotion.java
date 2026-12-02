@@ -2,7 +2,6 @@ package techguns.radiation;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
@@ -11,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 import techguns.TGSounds;
 import techguns.api.radiation.TGRadiation;
 import techguns.capabilities.TGExtendedPlayer;
@@ -39,8 +37,5 @@ public final class RadiationPotion extends MobEffect {
         } else if (entity instanceof Mob && amount * 0.5F >= 1.0F) {
             entity.hurt(TGDamageSource.causeRadiationDamage(entity.level(), null, null, DeathType.BIO), amount * 0.5F);
         }
-    }
-    @Override public void initializeClient(Consumer<IClientMobEffectExtensions> consumer) {
-        consumer.accept(new techguns.client.gui.RadiationEffectIcon(0));
     }
 }

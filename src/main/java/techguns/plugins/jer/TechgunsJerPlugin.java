@@ -3,7 +3,9 @@ package techguns.plugins.jer;
 import jeresources.api.IJERAPI;
 import jeresources.api.IJERPlugin;
 import jeresources.api.JERPlugin;
-import jeresources.api.distributions.DistributionSquare;
+import jeresources.api.distributions.DistributionBase;
+import net.minecraft.util.RandomSource;
+import techguns.world.LegacyOreFeature;
 import jeresources.api.drop.LootDrop;
 import jeresources.api.restrictions.Restriction;
 import net.minecraft.resources.ResourceLocation;
@@ -53,15 +55,64 @@ public final class TechgunsJerPlugin implements IJERPlugin {
                 dungeons.registerChest(category,new ResourceLocation("techguns","blocks/"+crate));
             }
         }
-        if(!oresRegistered&&TGWorld.ORES.values().stream().allMatch(net.minecraftforge.registries.RegistryObject::isPresent)){
+        if(!oresRegistered&&TGWorld.ORES.size()==OreKind.values().length&&TGWorld.ORES.values().stream().allMatch(net.minecraftforge.registries.RegistryObject::isPresent)){
             oresRegistered=true;
             var worldGen=api.getWorldGenRegistry();
             for(OreKind kind:OreKind.values()){
                 if(!kind.enabled())continue;
                 var ore=new ItemStack(TGWorld.ORES.get(kind).get());
-                int veinSize=kind.veinBase+(kind.veinRandom-1)/2;
-                // LegacyOreFeature: 'attempts' veins per chunk, vein centre uniformly in [minY, maxY), stone and its variants only.
-                worldGen.register(ore,new DistributionSquare(kind.attempts,veinSize,kind.minY,kind.maxY-1),new Restriction(jeresources.api.restrictions.DimensionRestriction.OVERWORLD),new LootDrop(ore));
+                var restriction = new Restriction(jeresources.api.restrictions.DimensionRestriction.OVERWORLD);
+                var raw = switch (kind) {
+                    case LEAD -> new ItemStack(TGWorld.ITEMS.get("raw_lead").get());
+                    case TIN -> new ItemStack(TGWorld.ITEMS.get("raw_tin").get());
+                    default -> ItemStack.EMPTY;
+                };
+                float[] total = expectedDensity(kind);
+                worldGen.register(ore, new HostDistribution(total, false), restriction, new LootDrop(raw.isEmpty() ? ore : raw));
+                if (TGWorld.DEEP_ORES.containsKey(kind)) {
+                    var deep = new ItemStack(TGWorld.DEEP_ORES.get(kind).get());
+                    worldGen.register(deep, new HostDistribution(total, true), restriction, new LootDrop(raw.isEmpty() ? deep : raw));
+                }
+            }
+        }
+    }
+
+    // Sample the generator's actual shapes, then average over every possible vein origin.
+    private static float[] expectedDensity(OreKind kind) {
+        float[] density = new float[320]; // JER indexes Y=-64 at zero.
+        int samples = 256;
+        var random = RandomSource.create(91823L);
+        var offsets = new java.util.HashMap<Integer, Integer>();
+        for (int i = 0; i < samples; i++) {
+            int size = kind.veinBase + random.nextInt(kind.veinRandom);
+            for (var pos : LegacyOreFeature.veinShape(random, size)) {
+                offsets.merge(pos.getY(), 1, Integer::sum);
+            }
+        }
+        float weight = (float) kind.attempts / (samples * 256 * (kind.maxY - kind.minY));
+        for (int origin = kind.minY; origin < kind.maxY; origin++) {
+            for (var layer : offsets.entrySet()) {
+                int index = origin + layer.getKey() + 64;
+                if (index >= 0 && index < density.length) density[index] += weight * layer.getValue();
+            }
+        }
+        return density;
+    }
+
+    private static final class HostDistribution extends DistributionBase {
+        HostDistribution(float[] total, boolean deep) {
+            super(total.clone());
+            float[] distribution = getDistribution();
+            float peak = 0;
+            for (int i = 0; i < distribution.length; i++) {
+                int y = i - 64;
+                // Vanilla Overworld gradually replaces deepslate with stone between Y=0 and Y=8.
+                float deepslate = Math.max(0, Math.min(1, (8 - y) / 8f));
+                distribution[i] *= deep ? deepslate : 1 - deepslate;
+                if (distribution[i] > peak) {
+                    peak = distribution[i];
+                    bestHeight = y;
+                }
             }
         }
     }

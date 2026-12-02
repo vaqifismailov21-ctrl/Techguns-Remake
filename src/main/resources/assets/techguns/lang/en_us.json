@@ -2085,5 +2085,15 @@
   "techguns.jer.crate.military_crate_explosives": "Crate: explosives",
   "techguns.jer.crate.military_crate_generic": "Crate: supplies",
   "techguns.jer.crate.military_crate_gun": "Crate: weapons",
-  "techguns.jer.crate.military_crate_medical": "Crate: medical"
+  "techguns.jer.crate.military_crate_medical": "Crate: medical",
+  "item.techguns.recruit_contract": "Guard Contract",
+  "entity.techguns.recruited_guard": "Guard",
+  "text.apotheosis.category.techguns_firearm": "Firearm",
+  "text.apotheosis.category.techguns_firearm.plural": "Firearms",
+  "block.techguns.deepslate_ore_tin": "Deepslate Tin Ore",
+  "item.techguns.raw_tin": "Raw Tin",
+  "block.techguns.deepslate_ore_lead": "Deepslate Lead Ore",
+  "item.techguns.raw_lead": "Raw Lead",
+  "block.techguns.deepslate_ore_titanium": "Deepslate Titanium Ore",
+  "block.techguns.deepslate_ore_uranium": "Deepslate Uranium Ore"
 }

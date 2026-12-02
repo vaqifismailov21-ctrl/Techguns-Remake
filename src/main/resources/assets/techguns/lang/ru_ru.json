@@ -2082,5 +2082,15 @@
   "techguns.jer.crate.military_crate_explosives": "Ящик: взрывчатка",
   "techguns.jer.crate.military_crate_generic": "Ящик: припасы",
   "techguns.jer.crate.military_crate_gun": "Ящик: оружие",
-  "techguns.jer.crate.military_crate_medical": "Ящик: медицина"
+  "techguns.jer.crate.military_crate_medical": "Ящик: медицина",
+  "item.techguns.recruit_contract": "Контракт охранника",
+  "entity.techguns.recruited_guard": "Охранник",
+  "text.apotheosis.category.techguns_firearm": "Огнестрельное оружие",
+  "text.apotheosis.category.techguns_firearm.plural": "Огнестрельное оружие",
+  "block.techguns.deepslate_ore_tin": "Глубинная оловянная руда",
+  "item.techguns.raw_tin": "Необработанное олово",
+  "block.techguns.deepslate_ore_lead": "Глубинная свинцовая руда",
+  "item.techguns.raw_lead": "Необработанный свинец",
+  "block.techguns.deepslate_ore_titanium": "Глубинная титановая руда",
+  "block.techguns.deepslate_ore_uranium": "Глубинная урановая руда"
 }

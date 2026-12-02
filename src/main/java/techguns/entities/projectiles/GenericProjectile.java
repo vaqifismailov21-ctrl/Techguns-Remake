@@ -75,6 +75,7 @@ public class GenericProjectile extends Entity implements IEntityAdditionalSpawnD
         // The original invokes Vec3d.normalize() without assigning its result. Keep its 1.5 velocity factor.
         setDeltaMovement(getDeltaMovement().scale(speed));
         configure(damage, speed, ttl, dropStart, dropEnd, minDamage, penetration, blockDamage);
+        techguns.community.OptionalShots.capture(this, firePos);
     }
     public void configure(float damage, float speed, int ttl, float dropStart, float dropEnd, float minDamage, float penetration, boolean blockDamage) {
         this.damage = damage; this.speed = speed; ticksToLive = lifetime = ttl;
@@ -120,7 +121,7 @@ public class GenericProjectile extends Entity implements IEntityAdditionalSpawnD
         if (entityHit != null) hit = entityHit;
         if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof Player victim
                 && shooter instanceof Player attacker && !attacker.canHarmPlayer(victim)) hit = null;
-        if (hit != null && hit.getType() != HitResult.Type.MISS) onHit(hit);
+        if (hit != null && hit.getType() != HitResult.Type.MISS) { techguns.community.OptionalShots.impact(this, hit); onHit(hit); }
         if (bounced) { bounced = false; motion = getDeltaMovement(); }
 
         Vec3 next = position().add(motion);
@@ -151,7 +152,7 @@ public class GenericProjectile extends Entity implements IEntityAdditionalSpawnD
         var hit = level().clip(new ClipContext(eyes, spawn, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         if (hit.getType() != HitResult.Type.BLOCK) return false;
         Vec3 at = hit.getLocation().subtract(spawn.subtract(eyes).normalize().scale(0.05));
-        setPos(at.x, at.y, at.z); initStartPos(); onHit(hit);
+        setPos(at.x, at.y, at.z); initStartPos(); techguns.community.OptionalShots.impact(this, hit); onHit(hit);
         return true;
     }
     protected float inWaterUpdateBehaviour(float drag) {

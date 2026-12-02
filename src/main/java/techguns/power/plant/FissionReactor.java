@@ -28,7 +28,7 @@ import techguns.TGRadiationSystem;
  * At HEAT_MAX it shuts down until it has cooled to half, or explodes when nuclearGeneratorExplodes is set.
  */
 public final class FissionReactor extends PlantController {
-    public static final int RATE=3000,CELL_ENERGY=14_400_000,CAPACITY=1_000_000,OUTPUT=6000,TANK=16_000,WATER_USE=10,HEAT_MAX=1000;
+    public static final int RATE=1500,CELL_ENERGY=14_400_000,CAPACITY=1_000_000,OUTPUT=6000,TANK=16_000,WATER_USE=10,HEAT_MAX=1000;
     public final ItemStackHandler slots=new ItemStackHandler(2){
         @Override public boolean isItemValid(int slot,ItemStack stack){return slot==0&&stack.is(TGItems.NUCLEAR_POWERCELL.get());}
         @Override protected void onContentsChanged(int slot){setChanged();}

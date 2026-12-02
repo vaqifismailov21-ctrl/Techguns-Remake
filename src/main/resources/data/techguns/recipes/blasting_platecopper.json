@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "techguns:platecopper"
+  },
+  "result": "minecraft:copper_ingot",
+  "experience": 0,
+  "cookingtime": 100
+}

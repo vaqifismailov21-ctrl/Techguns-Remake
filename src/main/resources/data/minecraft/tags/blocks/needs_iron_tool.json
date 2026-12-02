@@ -142,6 +142,8 @@
     "techguns:windowframe_metal",
     "techguns:windowframe_shiny",
     "techguns:windowframe_rusty",
-    "techguns:windowframe_carbon"
+    "techguns:windowframe_carbon",
+    "techguns:deepslate_ore_lead",
+    "techguns:deepslate_ore_uranium"
   ]
 }

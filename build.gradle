@@ -7,8 +7,10 @@ group = 'techguns'
 version = mod_version
 base { archivesName = 'techguns-1.20.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-def flag = { String name -> providers.gradleProperty(name).getOrElse('false').toBoolean() }
+// -PisolatedBuild=true builds into build-verification, so a running development client keeps its own build directory.
+if (providers.gradleProperty('isolatedBuild').getOrElse('false').toBoolean()) {
+    layout.buildDirectory.set(layout.projectDirectory.dir('build-verification'))
+}
 
 minecraft {
     mappings channel: 'official', version: minecraft_version
@@ -17,7 +19,7 @@ minecraft {
         configureEach {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'info'
-            if (flag('withJei') || flag('withPatchouli')) {
+            if (providers.gradleProperty('withJei').getOrElse('false').toBoolean()) {
                 property 'mixin.env.remapRefMap', 'true'
                 property 'mixin.env.refMapRemappingFile', layout.buildDirectory.file('createSrgToMcp/output.srg').get().asFile.absolutePath
             }
@@ -31,17 +33,16 @@ minecraft {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 repositories { mavenCentral(); maven { url = 'https://maven.blamejared.com' } }
+dependencies { minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}" }
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly fg.deobf('mezz.jei:jei-1.20.1-common-api:15.74.0.227')
     compileOnly fg.deobf('mezz.jei:jei-1.20.1-forge-api:15.74.0.227')
-    // Just Enough Resources API (by way2muchnoise): compile only, for the optional chest loot and ore generation pages.
+    // Just Enough Resources API (MIT-style JER license, by way2muchnoise): compile only, for the optional chest loot and ore generation pages.
     compileOnly files('libs/jer-api-1.20.1-1.4.0.247.jar')
-    // Optional in the development client: gradlew runClient -PwithJei=true -PwithPatchouli=true
-    if (flag('withJei')) { runtimeOnly fg.deobf('mezz.jei:jei-1.20.1-forge:15.74.0.227') }
-    if (flag('withPatchouli')) { runtimeOnly fg.deobf('vazkii.patchouli:Patchouli:1.20.1-85-FORGE') }
 }
-
+if (providers.gradleProperty('withJei').getOrElse('false').toBoolean()) {
+    dependencies { runtimeOnly fg.deobf('mezz.jei:jei-1.20.1-forge:15.74.0.227') }
+}
 // The Techguns manual is a Patchouli book. Patchouli (CC BY-NC-SA 3.0, by Vazkii) is shipped inside the mod jar
 // (Forge Jar-in-Jar), so the book works without installing it separately; a newer separately installed Patchouli wins.
 jarJar.enable()
@@ -62,3 +63,6 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+dependencies { compileOnly fileTree(dir: 'libs/apotheosis-compile', include: '*.jar') }
+tasks.withType(Jar).configureEach { manifest.attributes('MixinConfigs': 'techguns.apoth.mixins.json') }

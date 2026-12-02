@@ -25,7 +25,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "techguns:ingotcopper",
+          "name": "minecraft:copper_ingot",
           "weight": 35,
           "functions": [
             {

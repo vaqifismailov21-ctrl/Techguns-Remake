@@ -26,13 +26,16 @@ public final class LegacyOreFeature extends Feature<NoneFeatureConfiguration> {
             int size=kind.veinBase+random.nextInt(kind.veinRandom);
             for(int i=0;i<kind.attempts;i++){
                 int x=origin.getX()+random.nextInt(16),y=kind.minY+random.nextInt(kind.maxY-kind.minY),z=origin.getZ()+random.nextInt(16);
-                changed+=vein(world,random,new BlockPos(x,y,z),TGWorld.ORES.get(kind).get().defaultBlockState(),size);
+                changed+=vein(world,random,new BlockPos(x,y,z),kind,size);
             }
         }
         return changed;
     }
     /** Swept ellipsoids used by the old minable generator. No modern deep-slate or copper balance changes. */
-    public static int vein(WorldGenLevel world,RandomSource random,BlockPos origin,BlockState ore,int size){
+    public static int vein(WorldGenLevel world,RandomSource random,BlockPos origin,OreKind kind,int size){
+         var ore = TGWorld.ORES.get(kind).get().defaultBlockState();
+         var deep = kind == OreKind.COPPER ? Blocks.DEEPSLATE_COPPER_ORE.defaultBlockState()
+                 : TGWorld.DEEP_ORES.get(kind).get().defaultBlockState();
         float angle=random.nextFloat()*(float)Math.PI;
         double x0=origin.getX()+8+Mth.sin(angle)*size/8f,x1=origin.getX()+8-Mth.sin(angle)*size/8f;
         double z0=origin.getZ()+8+Mth.cos(angle)*size/8f,z1=origin.getZ()+8-Mth.cos(angle)*size/8f;
@@ -51,7 +54,9 @@ public final class LegacyOreFeature extends Feature<NoneFeatureConfiguration> {
                         cursor.set(bx,by,bz);
                         // Original predicate targets stone and its natural variants, not all ore-replaceable rocks.
                         var state=world.getBlockState(cursor);
-                        if(state.is(Blocks.STONE)||state.is(Blocks.GRANITE)||state.is(Blocks.DIORITE)||state.is(Blocks.ANDESITE)){
+                        if(state.is(net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES)){
+                             if(world.setBlock(cursor,deep,2))changed++;
+                         } else if(state.is(net.minecraft.tags.BlockTags.STONE_ORE_REPLACEABLES)){
                             if(world.setBlock(cursor,ore,2))changed++;
                         }
                     }

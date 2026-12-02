@@ -28,59 +28,60 @@ import java.util.Map;
  */
 public final class FirstPersonGunArms {
     private static final float PX = 1F / 16F;
-    /** Shoulders in camera space for a right-handed player; x is mirrored for the left hand. */
-    private static final Vector3f BACK_SHOULDER = new Vector3f(0.55F, -1.05F, 0.25F);
-    private static final Vector3f FRONT_SHOULDER = new Vector3f(-0.75F, -0.95F, 0.15F);
+    /** Forearm directions in camera space. Mirror the X axis for left-handed players. */
+    private static final Vector3f BACK_DIRECTION = new Vector3f(-0.28F, 0.55F, -0.79F);
+    private static final Vector3f FRONT_DIRECTION = new Vector3f(0.44F, 0.43F, -0.79F);
     /** Which way the inside of each arm faces, camera space, right-handed player. */
     private static final Vector3f BACK_INSIDE = new Vector3f(-1F, 0.3F, 0F);
     private static final Vector3f FRONT_INSIDE = new Vector3f(-0.4F, -1F, 0F);
-    private static final float ARM_SCALE = 0.5F, UPPER_ARM = 36F;
+    /** Vanilla arm proportions: 3-4 px wide, 12 px long; avoid stretching 4 texture pixels to 36. */
+    private static final float ARM_SCALE = 0.90F;
     private static final Map<String, float[]> GRIPS = grips();
     private static final Map<GenericGun, float[]> CACHE = new HashMap<>();
 
     /** Grip points in the model space of each gun renderer: back hand x,y,z then front hand x,y,z. */
     private static Map<String, float[]> grips() {
         var m = new HashMap<String, float[]>();
-        m.put("handcannon",new float[]{-0.78F,0.16F,0.0312F,0.32F,0.22F,0.0563F});
-        m.put("sawedoff",new float[]{-0.74F,0.16F,0.0312F,-0.04F,0.14F,0.0312F});
-        m.put("revolver",new float[]{-0.29F,0.44F,0.0625F});
+        m.put("handcannon",new float[]{-0.780000F,0.233000F,0.031200F,0.320000F,0.233000F,0.056300F});
+        m.put("sawedoff",new float[]{-0.900000F,0.295000F,0.062500F,-0.080000F,0.208000F,0.062500F});
+        m.put("revolver",new float[]{-0.357500F,0.440000F,0.062500F});
         m.put("ak47",new float[]{-0.0312F,0.3667F,0.5067F,-0.0312F,0.1267F,-1.4933F});
-        m.put("m4",new float[]{-0.0313F,0.26F,0.5F,-0.0345F,0.22F,-0.86F});
-        m.put("thompson",new float[]{-0.34F,0.36F,0.0625F,0.96F,0.16F,0.0625F});
-        m.put("pistol",new float[]{-0.0312F,0.3667F,0.6333F});
-        m.put("lmg",new float[]{-0.0313F,0.3F,0.52F,-0.0366F,0.3F,-0.9F});
-        m.put("boltaction",new float[]{-0.4889F,0.0963F,0.0312F,0.3556F,0.1111F,0.0312F});
-        m.put("flamethrower",new float[]{-0.44F,0.32F,0.0312F,0.76F,0.48F,0.0313F});
-        m.put("biogun",new float[]{-0.83F,0.52F,0.0313F,0.51F,0.3F,0.0312F});
-        m.put("rocketlauncher",new float[]{0.6F,0.42F,0.0313F,1.3F,0.24F,0.0313F});
-        m.put("minigun",new float[]{0.3F,0.2167F,0.0F,0.6333F,0.2333F,0.0F});
-        m.put("combatshotgun",new float[]{-0.6F,0.32F,0.0313F,0.76F,0.26F,0.0313F});
-        m.put("grimreaper",new float[]{-0.32F,0.6F,-0.0F,0.46F,0.6F,-0.0312F});
-        m.put("pdw",new float[]{-0.62F,0.34F,0.0F,0.04F,0.54F,0.0F});
-        m.put("as50",new float[]{-0.0312F,0.2412F,0.7059F,-0.0291F,0.0529F,-0.8941F});
-        m.put("teslagun",new float[]{-0.81F,0.42F,0.0312F,0.27F,0.46F,0.0312F});
-        m.put("m4_infiltrator",new float[]{-0.0313F,0.26F,0.5F,-0.0334F,0.22F,-0.72F});
-        m.put("goldenrevolver",new float[]{-0.2633F,0.4133F,0.0625F});
-        m.put("pulserifle",new float[]{0.14F,0.48F,0.0F,0.68F,0.52F,0.0F});
-        m.put("lasergun",new float[]{-0.4318F,0.4F,0.0625F,0.6955F,0.2182F,0.0625F});
-        m.put("alienblaster",new float[]{-0.0312F,0.2733F,0.6267F});
-        m.put("netherblaster",new float[]{0.0F,0.3F,0.5875F,-0.0437F,0.32F,-0.2125F});
-        m.put("blasterrifle",new float[]{-0.0312F,0.2333F,0.7111F,-0.0344F,0.0556F,-0.5111F});
-        m.put("powerhammer",new float[]{-0.31F,0.408F,0.0312F,0.202F,0.344F,0.0313F});
-        m.put("aug",new float[]{-0.0312F,0.22F,0.36F,-0.0376F,0.22F,-0.82F});
-        m.put("sonicshotgun",new float[]{-0.4F,0.46F,0.0625F,1.04F,0.36F,0.0625F});
-        m.put("chainsaw",new float[]{-0.4842F,-0.0105F,0.0547F,0.2526F,-0.7684F,-0.0263F});
-        m.put("scatterbeamrifle",new float[]{-0.0312F,0.24F,0.64F,-0.0312F,0.1F,-0.86F});
-        m.put("nucleardeathray",new float[]{-0.4833F,0.4F,0.6499F,0.4667F,0.3167F,0.0061F});
-        m.put("mac10",new float[]{-0.0312F,0.4167F,0.5833F,-0.0313F,0.25F,0.1167F});
-        m.put("mibgun",new float[]{0.0F,0.6267F,0.3033F});
-        m.put("scar",new float[]{-0.0312F,0.3F,0.64F,-0.0312F,0.14F,-0.76F});
-        m.put("vector",new float[]{-0.0313F,0.2245F,0.6F,-0.0355F,0.5155F,-0.6727F});
-        m.put("guidedmissilelauncher",new float[]{0.94F,0.48F,-0.0313F,2.0F,0.7F,-0.0312F});
-        m.put("miningdrill",new float[]{-0.22F,0.33F,0.0687F,0.23F,0.35F,0.0313F});
-        m.put("tfg",new float[]{-0.3363F,0.417F,0.0625F,1.1822F,0.9911F,0.0626F});
-        m.put("laserpistol",new float[]{-0.0312F,0.3833F,0.6333F});
-        m.put("shishkebap",new float[]{0.0F,0.2F,0.04F});
+        m.put("m4",new float[]{-0.031300F,0.357500F,0.500000F,0.032333F,0.220000F,-0.926833F});
+        m.put("thompson",new float[]{-0.200000F,0.326000F,0.062500F,0.625000F,0.170000F,0.062500F});
+        m.put("pistol",new float[]{-0.136200F,0.366700F,0.633300F});
+        m.put("lmg",new float[]{-0.031300F,0.357500F,0.500000F,0.036283F,0.300000F,-0.827117F});
+        m.put("boltaction",new float[]{-0.600000F,0.130000F,0.115000F,0.080000F,0.145000F,0.062500F});
+        m.put("flamethrower",new float[]{-0.335000F,0.320000F,0.031200F,0.760000F,0.545000F,0.031300F});
+        m.put("biogun",new float[]{-0.680000F,0.510000F,0.125000F,0.340000F,0.220000F,0.201000F});
+        m.put("rocketlauncher",new float[]{0.405000F,0.280000F,0.122000F,1.080000F,0.170000F,0.062500F});
+        m.put("minigun",new float[]{0.312500F,0.263750F,0.000000F,0.750000F,0.263750F,0.000000F});
+        m.put("combatshotgun",new float[]{-0.480000F,0.220000F,0.062500F,0.812500F,0.265625F,0.062500F});
+        m.put("grimreaper",new float[]{-0.379792F,0.600000F,-0.000570F,0.420000F,0.600000F,-0.031200F});
+        m.put("pdw",new float[]{-0.637279F,0.404890F,-0.080720F,0.000191F,0.625370F,0.046392F});
+        m.put("as50",new float[]{-0.130000F,0.290000F,0.550000F,0.120000F,-0.100000F,-0.640000F});
+        m.put("teslagun",new float[]{-0.810000F,0.420000F,-0.073800F,0.215211F,0.460000F,0.085989F});
+        m.put("m4_infiltrator",new float[]{-0.031300F,0.357500F,0.500000F,0.010383F,0.220000F,-0.676217F});
+        m.put("goldenrevolver",new float[]{-0.263300F,0.413300F,-0.042500F});
+        m.put("pulserifle",new float[]{0.000000F,0.413000F,0.000000F});
+        m.put("lasergun",new float[]{-0.250000F,0.357000F,0.062500F});
+        m.put("alienblaster",new float[]{-0.136200F,0.273300F,0.626700F});
+        m.put("netherblaster",new float[]{0.000000F,0.357500F,0.587500F,-0.043700F,0.357500F,-0.212500F});
+        m.put("blasterrifle",new float[]{-0.110000F,0.350000F,0.280000F,0.108000F,0.080000F,-0.200000F});
+        m.put("powerhammer",new float[]{-0.310000F,0.408000F,-0.073800F,0.202000F,0.344000F,0.031300F});
+        m.put("aug",new float[]{-0.031200F,0.203524F,0.394449F,0.036646F,0.220000F,-0.745754F});
+        m.put("sonicshotgun",new float[]{-0.385454F,0.563988F,0.062500F,1.040000F,0.388750F,0.062500F});
+        m.put("chainsaw",new float[]{-0.926000F,-0.075000F,0.062500F,0.218000F,-0.696000F,-0.250000F});
+        m.put("scatterbeamrifle",new float[]{-0.136200F,0.240000F,0.640000F,-0.031200F,0.170000F,-0.860000F});
+        m.put("nucleardeathray",new float[]{-0.505000F,0.440000F,-0.125000F,-0.438000F,0.376000F,0.655000F});
+        m.put("mac10",new float[]{-0.031200F,0.421236F,0.548371F});
+        m.put("mibgun",new float[]{-0.105000F,0.626700F,0.303300F});
+        m.put("scar",new float[]{-0.136200F,0.300000F,0.640000F,0.066230F,0.169987F,-0.785162F});
+        m.put("vector",new float[]{-0.136300F,0.224500F,0.600000F,0.031733F,0.515500F,-0.739933F});
+        m.put("guidedmissilelauncher",new float[]{0.991192F,0.480000F,-0.122976F,2.000000F,0.700000F,-0.031200F});
+        m.put("miningdrill",new float[]{-0.220000F,0.357500F,0.068700F,0.250000F,0.388750F,0.031300F});
+        m.put("tfg",new float[]{-0.260000F,0.357000F,0.062500F,0.580000F,0.220000F,0.062600F});
+        m.put("laserpistol",new float[]{-0.136200F,0.383300F,0.633300F});
+        m.put("shishkebap",new float[]{-0.074246F,0.200000F,0.114246F});
         m.put("grenadelauncher",new float[]{-6.88F,-2.24F,0.125F,5.44F,-2.72F,-0.1F});
         m.put("gaussrifle",new float[]{0.4222F,-0.3333F,0.0625F,-1.5556F,-0.4F,0.0625F});
         return m;
@@ -93,7 +94,25 @@ public final class FirstPersonGunArms {
         });
     }
 
+    /** Keep compact arms on the largest gun models; wrists still follow each model's grip points. */
+    private static float armScale(GenericGun gun) {
+        if (gun == techguns.TGuns.minigun.get()) return 0.86F;
+        if (gun == techguns.TGuns.mac10.get()) return 0.88F;
+        // Compact first-person arms around the actual handles of these two large tools.
+        if (gun == techguns.TGuns.chainsaw.get() || gun == techguns.TGuns.nucleardeathray.get()) return 0.88F;
+        if (gun == techguns.TGuns.lasergun.get() || gun == techguns.TGuns.tfg.get()) return 0.88F;
+        return ARM_SCALE;
+    }
+
     /** Called by the gun renderer with the pose its model was just drawn with. */
+    private static Matrix4f handView = new Matrix4f();
+    static void captureHandView(PoseStack pose) {
+        handView = new Matrix4f(pose.last().pose());
+    }
+    private static Vector3f viewDirection(Vector3f vector) {
+        return handView.transformDirection(vector);
+    }
+
     static void render(GenericGun gun, boolean leftHandContext, PoseStack pose, MultiBufferSource buffers, int light, float fire, float reload) {
         if (!TGConfig.cl_firstPersonArms) return;
         var game = Minecraft.getInstance();
@@ -107,21 +126,21 @@ public final class FirstPersonGunArms {
         if (!mainHandGun) return;
         float o = main == HumanoidArm.RIGHT ? 1 : -1;
         boolean slim = "slim".equals(player.getModelName());
+        float scale = armScale(gun);
         Matrix4f model = new Matrix4f(pose.last().pose());
         var skin = player.getSkinTextureLocation();
         arm(buffers, skin, light, slim, main == HumanoidArm.RIGHT, model.transformPosition(new Vector3f(grip[0], grip[1], grip[2])),
-                mirror(BACK_SHOULDER, o), inside(BACK_INSIDE, o),
-                player.isModelPartShown(main == HumanoidArm.RIGHT ? PlayerModelPart.RIGHT_SLEEVE : PlayerModelPart.LEFT_SLEEVE));
-        boolean twoHanded = gun.getGunHandType() != GunHandType.ONE_HANDED && grip.length >= 6 && player.getOffhandItem().isEmpty();
+                mirror(BACK_DIRECTION, o), inside(BACK_INSIDE, o),
+                player.isModelPartShown(main == HumanoidArm.RIGHT ? PlayerModelPart.RIGHT_SLEEVE : PlayerModelPart.LEFT_SLEEVE), scale);
+        boolean twoHanded = gun != techguns.TGuns.mac10.get() && gun.getGunHandType() != GunHandType.ONE_HANDED && grip.length >= 6 && player.getOffhandItem().isEmpty();
         if (twoHanded) {
             float foreX = grip[3];
             // the pump of the combat shotgun slides back after each shot and at the end of a reload; the hand rides on it
             if (gun == techguns.TGuns.combatshotgun.get()) foreX -= 0.8F * pumpProgress(fire, reload);
             Vector3f fore = model.transformPosition(new Vector3f(foreX, grip[4], grip[5]));
-            if (reload > 0) fore = reloadHand(model, grip, fore, o, reload);
             arm(buffers, skin, light, slim, main != HumanoidArm.RIGHT, fore,
-                    mirror(FRONT_SHOULDER, o), inside(FRONT_INSIDE, o),
-                    player.isModelPartShown(main == HumanoidArm.RIGHT ? PlayerModelPart.LEFT_SLEEVE : PlayerModelPart.RIGHT_SLEEVE));
+                    mirror(FRONT_DIRECTION, o), inside(FRONT_INSIDE, o),
+                    player.isModelPartShown(main == HumanoidArm.RIGHT ? PlayerModelPart.LEFT_SLEEVE : PlayerModelPart.RIGHT_SLEEVE), scale);
         }
     }
 
@@ -134,31 +153,14 @@ public final class FirstPersonGunArms {
         return pump > 0.5F ? 1 - pump : pump;
     }
 
-    /**
-     * While reloading the front hand lets go of the gun: it goes to the magazine, takes it away below the screen,
-     * brings the new one back, pushes it in and returns to the handguard. The shooting hand stays on the grip.
-     */
-    private static Vector3f reloadHand(Matrix4f model, float[] grip, Vector3f fore, float o, float t) {
-        Vector3f mag = model.transformPosition(new Vector3f(
-                grip[0] + (grip[3] - grip[0]) * 0.45F, grip[1] + (grip[4] - grip[1]) * 0.45F, grip[2] + (grip[5] - grip[2]) * 0.45F));
-        mag.add(0, -0.12F, 0);
-        Vector3f away = new Vector3f(-0.3F * o, -0.85F, -0.5F);
-        if (t < 0.15F) return lerp(fore, mag, ease(t / 0.15F));
-        if (t < 0.4F) return lerp(mag, away, ease((t - 0.15F) / 0.25F));
-        if (t < 0.6F) return lerp(away, mag, ease((t - 0.4F) / 0.2F));
-        if (t < 0.82F) return mag.add(0, 0.03F * (float) Math.sin((t - 0.6F) / 0.22F * Math.PI), 0);
-        return lerp(mag, fore, ease((t - 0.82F) / 0.18F));
-    }
-    private static float ease(float x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
-    private static Vector3f lerp(Vector3f a, Vector3f b, float t) { return new Vector3f(a).lerp(b, t); }
-
     private static Vector3f mirror(Vector3f v, float o) { return new Vector3f(v.x * o, v.y, v.z); }
     /** The arm's +x is its inside for the right arm and its outside for the left one, so mirroring flips y and z. */
     private static Vector3f inside(Vector3f v, float o) { return o > 0 ? new Vector3f(v) : new Vector3f(v.x, -v.y, -v.z); }
 
     private static void arm(MultiBufferSource buffers, net.minecraft.resources.ResourceLocation skin, int light, boolean slim, boolean right,
-                            Vector3f hand, Vector3f shoulder, Vector3f insideHint, boolean sleeve) {
-        Vector3f down = new Vector3f(hand).sub(shoulder);
+                            Vector3f hand, Vector3f direction, Vector3f insideHint, boolean sleeve, float armScale) {
+        Vector3f down = viewDirection(direction);
+        insideHint = viewDirection(insideHint);
         if (down.lengthSquared() < 1e-6F) return;
         down.normalize();
         Vector3f ex = new Vector3f(insideHint).sub(new Vector3f(down).mul(insideHint.dot(down)));
@@ -170,17 +172,37 @@ public final class FirstPersonGunArms {
         float width = slim ? 3 : 4;
         float x0 = right ? (slim ? -2 : -3) : -1;
         float centre = x0 + width / 2;
-        m.scale(ARM_SCALE).translate(-centre * PX, -8 * PX, 0);
+        // Anchor the wrist to the actual grip point. Extend the upper arm towards the
+        // camera-space shoulder without scaling its 4-pixel skin section into a streak.
+        float upperLength = 4F;
+        // Anchor the front of the hand to the handle instead of pushing 2 px of
+        // fingers through the model. Shorter upper segments also avoid giant arms.
+        m.scale(armScale).translate(-centre * PX, -9.5F * PX, 0);
         Matrix3f normal = new Matrix3f(ex.x, ex.y, ex.z, down.x, down.y, down.z, ez.x, ez.y, ez.z);
         int u = right ? 40 : 32, v = right ? 16 : 48;
-        draw(buffers.getBuffer(RenderType.entityCutoutNoCull(skin)), m, normal, light, x0, width, u, v, 0F);
-        if (sleeve) draw(buffers.getBuffer(RenderType.entityTranslucent(skin)), m, normal, light, x0, width, right ? 40 : 48, right ? 32 : 48, 0.25F);
+        draw(buffers.getBuffer(RenderType.entityCutoutNoCull(skin)), m, normal, light, x0, width, u, v, 0F, upperLength);
+        if (sleeve) draw(buffers.getBuffer(RenderType.entityTranslucent(skin)), m, normal, light, x0, width, right ? 40 : 48, right ? 32 : 48, 0.25F, upperLength);
     }
 
-    /** Forearm with the hand (lower two thirds of the arm texture) and a long upper arm towards the shoulder. */
-    private static void draw(VertexConsumer out, Matrix4f m, Matrix3f n, int light, float x0, float w, int u, int v, float grow) {
+    /** Keep the wrist and 8px forearm untouched. Fill the gap to the shoulder with
+     * actual short cubes textured in repeated 4px strips instead of stretching one strip. */
+    private static void draw(VertexConsumer out, Matrix4f m, Matrix3f n, int light, float x0, float w,
+                             int u, int v, float grow, float upperLength) {
         box(out, m, n, light, x0 - grow, 2, -2 - grow, x0 + w + grow, 10 + grow, 2 + grow, u, v, w, 4, 12, true);
-        box(out, m, n, light, x0 - grow, 2 - UPPER_ARM, -2 - grow, x0 + w + grow, 2, 2 + grow, u, v, w, 0, 4, false);
+        float drawn = 0F;
+        while (drawn < upperLength - 0.001F) {
+            float segment = Math.min(4F, upperLength - drawn);
+            float top = 2F - drawn;
+            box(out, m, n, light, x0 - grow, top - segment, -2 - grow,
+                    x0 + w + grow, top, 2 + grow, u, v, w, 0, segment, false);
+            drawn += segment;
+        }
+        // A closed shoulder end prevents the exposed hollow opening seen at some angles.
+        float end = 2F - upperLength;
+        quad(out, m, n, light, 0, -1, 0,
+                x0 - grow, end, 2 + grow, x0 + w + grow, end, 2 + grow,
+                x0 + w + grow, end, -2 - grow, x0 - grow, end, -2 - grow,
+                u + 4, v, u + 4 + w, v + 4);
     }
 
     /** Minecraft cube texture layout; vs0..vs1 picks which rows of the arm's side texture span this box. */

@@ -11,7 +11,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)Solar panel: $(b)20 FE/t$(), buffer 20,000 FE.$(li)Advanced: $(b)60 FE/t$(), buffer 60,000 FE.$(li)Industrial: $(b)160 FE/t$(), buffer 160,000 FE.$(br2)Each tier is made from three of the one before.",
+      "text": "$(li)Solar panel: $(b)10 FE/t$(), buffer 20,000 FE.$(li)Advanced: $(b)30 FE/t$(), buffer 60,000 FE.$(li)Industrial: $(b)80 FE/t$(), buffer 160,000 FE.$(br2)Each tier is made from three of the one before.",
       "title": "Tiers"
     },
     {

@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "techguns:liquid_generator",
-      "text": "Burns liquids from its 8,000 mB tank: fuel (500 FE per mB), oil (200) and lava (100). $(b)80 FE/t$(), buffer 200,000 FE."
+      "text": "Burns liquids from its 8,000 mB tank: fuel (500 FE per mB), oil (200) and lava (100). $(b)40 FE/t$(), buffer 200,000 FE."
     },
     {
       "type": "patchouli:text",

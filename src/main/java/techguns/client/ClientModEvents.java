@@ -34,8 +34,8 @@ public final class ClientModEvents {
         @Override public boolean conflicts(net.minecraftforge.client.settings.IKeyConflictContext other) { return false; }
     };
     /** Fire (main hand) and aim / fire off hand; mouse buttons by default, any key or button can be bound. */
-    public static final KeyMapping SHOOT = new KeyMapping("techguns.key.shoot", GUN_HELD, InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_LEFT, "techguns.key.categories.techguns");
-    public static final KeyMapping AIM = new KeyMapping("techguns.key.shootSecondary", GUN_HELD, InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_RIGHT, "techguns.key.categories.techguns");
+    public static final KeyMapping SHOOT = new KeyMapping("techguns.key.shoot", GUN_HELD, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "techguns.key.categories.techguns");
+    public static final KeyMapping AIM = new KeyMapping("techguns.key.shootSecondary", GUN_HELD, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "techguns.key.categories.techguns");
     private static KeyMapping key(String name, int code) { return new KeyMapping("techguns.key." + name, InputConstants.Type.KEYSYM, code, "techguns.key.categories.techguns"); }
     @SubscribeEvent public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(NIGHT_VISION); event.register(SAFE_MODE); event.register(STEP_ASSIST); event.register(JETPACK);

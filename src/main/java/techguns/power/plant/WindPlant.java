@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the height of the nacelle (full at Y 150), every block in the rotor disc takes 5 % off, rain and thunder add wind.
  */
 public final class WindPlant extends PlantController {
-    public static final int RATE=1000,CAPACITY=200_000,OUTPUT=2000,MIN_TOWER=8,MAX_TOWER=24,ROTOR=4;
+    public static final int RATE=500,CAPACITY=200_000,OUTPUT=2000,MIN_TOWER=8,MAX_TOWER=24,ROTOR=4;
     public int towers,obstacles;
     public WindPlant(BlockPos pos,BlockState state){super(PlantBlocks.WIND_ENTITY.get(),PlantKind.WIND,pos,state,CAPACITY,OUTPUT);}
     private int countTowers(){

@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "techguns:fuel_generator",
-      "text": "Burns anything that burns in a furnace: coal, charcoal, wood, blaze rods. $(b)40 FE/t$(), buffer 100,000 FE, gives up to 400 FE/t."
+      "text": "Burns anything that burns in a furnace: coal, charcoal, wood, blaze rods. $(b)20 FE/t$(), buffer 100,000 FE, gives up to 400 FE/t."
     },
     {
       "type": "patchouli:text",

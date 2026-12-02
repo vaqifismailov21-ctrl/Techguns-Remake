@@ -24,11 +24,11 @@ public final class GeothermalPlant extends PlantController {
     private void survey(){
         lava=0;
         for(int y=-3;y<=-1;y++)for(int r=-2;r<=2;r++)for(int b=-1;b<=3;b++){var f=level.getFluidState(at(r,y,b));if(f.is(FluidTags.LAVA)&&f.isSource())lava++;}
-        rate=lava*PER_LAVA;problem=lava==0?1:0;
+        rate=lava*PER_LAVA/2;problem=lava==0?1:0;
     }
     @Override protected void work(){
         if(level.getGameTime()%40==0)survey();
-        if(energy.getEnergyStored()<energy.getMaxEnergyStored())produce(rate);
+        if(energy.getEnergyStored()<energy.getMaxEnergyStored())produce((lava*PER_LAVA+(int)(level.getGameTime()&1))/2);
     }
     @Override public void effects(RandomSource random){
         if(level==null)return;

@@ -19,7 +19,7 @@ public final class GeothermalGeneratorBlock extends FacingMachineBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return PowerBlocks.ticker(level,type,PowerBlocks.GEOTHERMAL_GENERATOR_ENTITY.get(),GeothermalGeneratorEntity::tick);}
     @Override public InteractionResult use(BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         if(!level.isClientSide&&level.getBlockEntity(pos) instanceof GeothermalGeneratorEntity generator)
-            player.displayClientMessage(Component.translatable("techguns.power.geothermal_status",generator.rate,generator.lava,generator.energyStored(),generator.energyCapacity()),true);
+            player.displayClientMessage(Component.translatable("techguns.power.geothermal_status",generator.rate/2.0,generator.lava,generator.energyStored(),generator.energyCapacity()),true);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

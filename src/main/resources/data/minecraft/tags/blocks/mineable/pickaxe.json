@@ -182,6 +182,10 @@
     "techguns:windowframe_carbon",
     "techguns:fluid_pipe",
     "techguns:uranium_energy_cable",
-    "techguns:fluid_tank"
+    "techguns:fluid_tank",
+    "techguns:deepslate_ore_tin",
+    "techguns:deepslate_ore_lead",
+    "techguns:deepslate_ore_titanium",
+    "techguns:deepslate_ore_uranium"
   ]
 }

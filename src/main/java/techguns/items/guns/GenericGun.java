@@ -419,6 +419,13 @@ public class GenericGun extends Item implements techguns.items.armors.ICamoChang
     }
     @Override public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {
+            @Override public boolean applyForgeHandTransform(com.mojang.blaze3d.vertex.PoseStack pose,
+                    net.minecraft.client.player.LocalPlayer player, net.minecraft.world.entity.HumanoidArm arm,
+                    ItemStack stack, float partialTick, float equipProgress, float swingProgress) {
+                double side = arm == net.minecraft.world.entity.HumanoidArm.RIGHT ? 1 : -1;
+                pose.translate(0.56 * side, -0.52, -0.72);
+                return true;
+            }
             @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return techguns.client.render.item.GunItemRenderer.get(); }
             @Override public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
                 return techguns.client.render.item.GunArmPose.get(entity,hand,GenericGun.this);

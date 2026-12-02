@@ -426,19 +426,12 @@ public class ModelNDR extends ModelMultipart {
                        float reloadProgress, ItemDisplayContext transformType, int part, float fireProgress, float chargeProgress) {
 
         shape14.render(scale);
-        shape15.render(scale);
-        shape14_1.render(scale);
-        shape14_2.render(scale);
-        shape14_3.render(scale);
-        shape1.render(scale);
-        shape1_1.render(scale);
         sixside.render(scale);
         shape14_4.render(scale);
         shape14_5.render(scale);
         shape14_6.render(scale);
         shape14_7.render(scale);
         shape14_8.render(scale);
-        shape2.render(scale);
         shape14_10.render(scale);
         shape84.render(scale);
         shape84_1.render(scale);
@@ -451,6 +444,23 @@ public class ModelNDR extends ModelMultipart {
         shape99.render(scale);
         shape99_1.render(scale);
         shape99_2.render(scale);
+        sixside_1.render(scale);
+        shape14_11.render(scale);
+        shape14_12.render(scale);
+        shape45_.render(scale);
+
+        // Shorten the barrel along its own axis, anchored to the collar at x = -6.5 model pixels.
+        pushMatrix();
+        translate(-6.5F * scale, 0, 0);
+        scale(0.85F, 1F, 1F);
+        translate(6.5F * scale, 0, 0);
+        shape15.render(scale);
+        shape14_1.render(scale);
+        shape14_2.render(scale);
+        shape14_3.render(scale);
+        shape1.render(scale);
+        shape1_1.render(scale);
+        shape2.render(scale);
         shape1_2.render(scale);
         shape1_3.render(scale);
         shape1_4.render(scale);
@@ -461,10 +471,6 @@ public class ModelNDR extends ModelMultipart {
         shape1_9.render(scale);
         shape1_10.render(scale);
         shape1_11.render(scale);
-        sixside_1.render(scale);
-        shape14_11.render(scale);
-        shape14_12.render(scale);
-        shape45_.render(scale);
         shape58.render(scale);
         shape58_1.render(scale);
         shape58_2.render(scale);
@@ -501,5 +507,6 @@ public class ModelNDR extends ModelMultipart {
             useDoubleSidedLayer(false);
         }
         useAlphaLayer(false);
+        popMatrix();
     }
 }

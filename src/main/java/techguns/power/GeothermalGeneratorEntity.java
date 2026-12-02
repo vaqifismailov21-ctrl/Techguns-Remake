@@ -19,7 +19,7 @@ public final class GeothermalGeneratorEntity extends EnergySource {
     public void tick(){
         if(level==null)return;
         if(level.getGameTime()%20==Math.floorMod(worldPosition.asLong(),20L)||rate==0&&lava==0){lava=lavaAround(level,worldPosition);rate=rateFor(level,lava);}
-        if(energy.getEnergyStored()<energy.getMaxEnergyStored())produce(rate);
+        if(energy.getEnergyStored()<energy.getMaxEnergyStored())produce((rate+(int)(level.getGameTime()&1))/2);
         distribute();
         FacingMachineBlock.setLit(level,worldPosition,getBlockState(),rate>0);
     }

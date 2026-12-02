@@ -3,9 +3,7 @@
   "ingredient": {
     "item": "techguns:platecopper"
   },
-  "result": {
-    "item": "techguns:ingotcopper"
-  },
+  "result": "minecraft:copper_ingot",
   "experience": 0,
   "cookingtime": 200
 }
