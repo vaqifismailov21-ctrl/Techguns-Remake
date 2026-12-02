@@ -13,5 +13,7 @@ public final class TGDataComponents {
     /** Energy kept in a dismantled energy cell (copied by the block loot table, restored on placement). */
     public static final Supplier<DataComponentType<Integer>> ENERGY = COMPONENTS.registerComponentType("energy",
             b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final Supplier<DataComponentType<net.neoforged.neoforge.fluids.FluidStack>> TANK = COMPONENTS.registerComponentType("tank_contents",
+            b -> b.persistent(net.neoforged.neoforge.fluids.FluidStack.CODEC).networkSynchronized(net.neoforged.neoforge.fluids.FluidStack.STREAM_CODEC));
     private TGDataComponents() {}
 }

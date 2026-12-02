@@ -75,6 +75,7 @@ public class GenericProjectile extends Entity implements IEntityWithComplexSpawn
         // The original invokes Vec3d.normalize() without assigning its result. Keep its 1.5 velocity factor.
         setDeltaMovement(getDeltaMovement().scale(speed));
         configure(damage, speed, ttl, dropStart, dropEnd, minDamage, penetration, blockDamage);
+        techguns.community.OptionalShots.capture(this, firePos);
     }
     public void configure(float damage, float speed, int ttl, float dropStart, float dropEnd, float minDamage, float penetration, boolean blockDamage) {
         this.damage = damage; this.speed = speed; ticksToLive = lifetime = ttl;
@@ -102,7 +103,7 @@ public class GenericProjectile extends Entity implements IEntityWithComplexSpawn
     }
     protected void initStartPos() { startX = getX(); startY = getY(); startZ = getZ(); posInitialized = true; }
     @Override public void tick() {
-        if (!posInitialized && !level().isClientSide) initStartPos();
+        if (!posInitialized && !level().isClientSide) { initStartPos(); if (blockedBeforeMuzzle()) return; }
         xo = getX(); yo = getY(); zo = getZ();
         super.tick();
         getShooter();
@@ -120,7 +121,8 @@ public class GenericProjectile extends Entity implements IEntityWithComplexSpawn
         if (entityHit != null) hit = entityHit;
         if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof Player victim
                 && shooter instanceof Player attacker && !attacker.canHarmPlayer(victim)) hit = null;
-        if (hit != null && hit.getType() != HitResult.Type.MISS) onHit(hit);
+        if (hit != null && hit.getType() != HitResult.Type.MISS) { techguns.community.OptionalShots.impact(this, hit); onHit(hit); }
+        if (bounced) { bounced = false; motion = getDeltaMovement(); }
 
         Vec3 next = position().add(motion);
         float yaw = (float) (Mth.atan2(motion.x, motion.z) * 180 / Math.PI);
@@ -135,6 +137,23 @@ public class GenericProjectile extends Entity implements IEntityWithComplexSpawn
         setPos(next);
         checkInsideBlocks();
         if (ticksToLive <= 0) discard();
+        else if (!level().isClientSide && isAlive() && gravity == 0 && isInWater() && getDeltaMovement().lengthSqr() < 0.0025) onStoppedInWater();
+    }
+    /** Water drag (0.85 per tick) brings straight projectiles to a stop after a few blocks; they no longer hang there until timeout. */
+    protected void onStoppedInWater() { discard(); }
+    /**
+     * Shots spawn beside and ahead of the eyes. With the gun pushed against a thin block (pane, bars, door, fence)
+     * the spawn point was already behind it and the shot went through. Trace eyes -> spawn and hit the first block.
+     */
+    protected boolean blockedBeforeMuzzle() {
+        if (shooter == null) return false;
+        Vec3 eyes = shooter.getEyePosition(), spawn = position();
+        if (eyes.distanceToSqr(spawn) < 1.0E-6) return false;
+        var hit = level().clip(new ClipContext(eyes, spawn, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        if (hit.getType() != HitResult.Type.BLOCK) return false;
+        Vec3 at = hit.getLocation().subtract(spawn.subtract(eyes).normalize().scale(0.05));
+        setPos(at.x, at.y, at.z); initStartPos(); techguns.community.OptionalShots.impact(this, hit); onHit(hit);
+        return true;
     }
     protected float inWaterUpdateBehaviour(float drag) {
         if (isInWater()) {
@@ -173,8 +192,32 @@ public class GenericProjectile extends Entity implements IEntityWithComplexSpawn
             } else target.hurt(source, getDamage());
             discard();
         }
-        if (hit instanceof BlockHitResult blockHit) { hitBlock(blockHit); discard(); }
+        if (hit instanceof BlockHitResult blockHit) {
+            if (!level().isClientSide && ricochet(blockHit)) return;
+            hitBlock(blockHit); discard();
+        }
     }
+    /** Plain bullets (not rockets, grenades, beams or fire) can glance off a block they graze. */
+    protected boolean canRicochet() {
+        return getClass() == GenericProjectile.class || this instanceof GenericProjectileIncendiary || this instanceof StoneBulletProjectile;
+    }
+    /**
+     * One shot in five that hits a block at a shallow angle (under about ten degrees) bounces off it instead of
+     * stopping: the part of its motion into the block is turned around.
+     */
+    protected boolean ricochet(BlockHitResult hit) {
+        if (!canRicochet() || hit.getType() != HitResult.Type.BLOCK || random.nextFloat() >= 0.2F) return false;
+        Vec3 v = getDeltaMovement(); double speed = v.lengthSqr(); if (speed < 1.0E-4) return false;
+        var normal = hit.getDirection().getNormal(); double into = v.x * normal.getX() + v.y * normal.getY() + v.z * normal.getZ();
+        if (into * into / speed >= 0.03) return false;
+        setDeltaMovement(v.subtract(normal.getX() * 2 * into, normal.getY() * 2 * into, normal.getZ() * 2 * into));
+        Vec3 at = hit.getLocation(); setPos(at.x + normal.getX() * 0.02, at.y + normal.getY() * 0.02, at.z + normal.getZ() * 0.02);
+        SoundType sound = level().getBlockState(hit.getBlockPos()).getSoundType(level(), hit.getBlockPos(), this);
+        TGPackets.sendBulletImpact(this, hit, sound);
+        hasImpulse = true; bounced = true;
+        return true;
+    }
+    private boolean bounced;
     protected void onHitEffect(LivingEntity target, HitResult hit) {}
     protected void hitBlock(BlockHitResult hit) {
         if (!level().isClientSide) {

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "WWW",
+    "RRR"
+  ],
+  "key": {
+    "R": [
+      {
+        "tag": "c:sheets/plastic"
+      },
+      {
+        "tag": "c:item_rubber"
+      },
+      {
+        "item": "minecraft:dried_kelp"
+      }
+    ],
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "result": {
+    "id": "techguns:energy_cable",
+    "count": 8
+  }
+}

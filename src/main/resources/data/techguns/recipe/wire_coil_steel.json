@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWP",
+    "WSW",
+    "PWP"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "P": {
+      "tag": "c:nuggets/steel"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "techguns:wire_coil_steel",
+    "count": 4
+  }
+}

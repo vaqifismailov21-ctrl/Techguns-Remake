@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "WWW",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:sheets/plastic"
+    },
+    "I": {
+      "tag": "c:ingots/copper"
+    },
+    "W": {
+      "item": "techguns:wire_coil_high_voltage"
+    }
+  },
+  "result": {
+    "id": "techguns:power_bus",
+    "count": 3
+  }
+}

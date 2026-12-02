@@ -1,4 +1,6 @@
 package techguns.machines;
+
+import techguns.capabilities.compat.Capabilities;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;

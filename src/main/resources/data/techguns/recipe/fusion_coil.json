@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "TET",
+    "CTC"
+  ],
+  "key": {
+    "C": {
+      "item": "techguns:coil"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "E": {
+      "tag": "c:circuits/elite"
+    }
+  },
+  "result": {
+    "id": "techguns:fusion_coil",
+    "count": 2
+  }
+}

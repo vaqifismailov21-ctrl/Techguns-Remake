@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "CEC",
+    "CPC"
+  ],
+  "key": {
+    "C": {
+      "item": "techguns:energy_cell"
+    },
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "E": {
+      "tag": "c:circuits/elite"
+    }
+  },
+  "result": {
+    "id": "techguns:energy_bank",
+    "count": 1
+  }
+}

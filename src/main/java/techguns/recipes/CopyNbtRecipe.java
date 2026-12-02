@@ -20,10 +20,15 @@ public final class CopyNbtRecipe extends ShapedRecipe {
     @Override public RecipeSerializer<?> getSerializer() { return TGRecipeSerializers.COPY_NBT.get(); }
     @Override public ItemStack assemble(CraftingInput input,HolderLookup.Provider registries) {
         int source=0;
-        for(int i=0;i<input.size();i++) if(input.getItem(i).getItem() instanceof GenericGun) source=i;
+        for(int i=0;i<input.size();i++) if(input.getItem(i).getItem() instanceof GenericGun||input.getItem(i).getItem() instanceof techguns.items.armors.TGSuitArmor) source=i;
         var result=super.assemble(input,registries);
         var from=input.getItem(source);
         if(!from.getComponentsPatch().isEmpty()) result.applyComponents(from.getComponentsPatch());
+        if(from.getItem() instanceof techguns.items.armors.TGSuitArmor){
+            result.remove(net.minecraft.core.component.DataComponents.DAMAGE);
+            if(from.isDamaged()&&from.getMaxDamage()>0&&result.isDamageableItem())
+                result.setDamageValue(Math.min(result.getMaxDamage()-1,Math.round((float)from.getDamageValue()/from.getMaxDamage()*result.getMaxDamage())));
+        }
         return result;
     }
     public static final class Serializer implements RecipeSerializer<CopyNbtRecipe> {

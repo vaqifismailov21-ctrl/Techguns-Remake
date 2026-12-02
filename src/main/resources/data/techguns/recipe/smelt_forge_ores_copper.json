@@ -4,7 +4,7 @@
     "tag": "c:ores/copper"
   },
   "result": {
-    "id": "techguns:ingotcopper"
+    "id": "minecraft:copper_ingot"
   },
   "experience": 0.5,
   "cookingtime": 200

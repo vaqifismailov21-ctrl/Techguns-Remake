@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "iii",
+    "i i",
+    "iii"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:plates/tin"
+    }
+  },
+  "result": {
+    "id": "techguns:windowframe_metal",
+    "count": 8
+  }
+}

@@ -24,8 +24,6 @@ public final class BasicGunRenderer extends RenderItemBase {
     private final float recoilTranslation,recoilAngle;
     private ItemStack stack;
     private float fire,reload,muzzle;
-    private boolean preview;
-    private boolean scopeVerification;
     private int parts=1;
     private GunAnimation reloadAnimation=GunAnimation.genericReload,reloadThirdAnimation=GunAnimation.genericReload;
     private GunAnimation recoilAnimation=GunAnimation.genericRecoil,scopeAnimation=GunAnimation.scopeRecoil;
@@ -57,22 +55,16 @@ public final class BasicGunRenderer extends RenderItemBase {
     BasicGunRenderer scope(String texture,float scale,boolean flipY) {scopeTexture=ResourceLocation.fromNamespaceAndPath("techguns","textures/fx/"+texture+".png");scopeScale=scale;scopeFlipY=flipY;return this;}
     BasicGunRenderer scopeRecoil(GunAnimation animation,float translation,float angle) {scopeAnimation=animation;scopeTranslation=translation;scopeAngle=angle;return this;}
     public boolean hasScope() {return scopeTexture!=null;}
-    public void verifyResources(net.minecraft.server.packs.resources.ResourceManager resources,GenericGun gun) {
-        var paths=new java.util.ArrayList<ResourceLocation>();paths.add(texture);
-        for(int i=1;i<gun.getCamoCount();i++)paths.add(ResourceLocation.fromNamespaceAndPath(texture.getNamespace(),texture.getPath().replace(".png","_"+i+".png")));
-        if(flash!=null)paths.add(flash.texture());if(scopeTexture!=null)paths.add(scopeTexture);
-        for(var path:paths)if(resources.getResource(path).isEmpty())throw new IllegalStateException("Missing original weapon texture "+path);
-    }
     public static Map<GenericGun,BasicGunRenderer> create() {
         return GeneratedBallisticRenderers.create();
     }
     public void renderWeapon(ItemStack stack,ItemDisplayContext context,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         this.stack=stack;
-        if(context.firstPerson() && hasScope() && (scopeVerification||techguns.client.ClientZoom.isZoomed(Minecraft.getInstance().player,(GenericGun)stack.getItem()))) {
+        if(context.firstPerson() && hasScope() && (techguns.client.ClientZoom.isZoomed(Minecraft.getInstance().player,(GenericGun)stack.getItem()))) {
             pose.pushPose();pose.translate(0.5,0.5,0.5);applyAnimation(pose,context);pose.popPose();
             pose.pushPose();pose.translate(0.5,0.5,0.5);
             boolean left=context==ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
-            if(fire>0) scopeAnimation.play(pose,fire,left,scopeTranslation,scopeAngle);
+            if(fire>0) scopeAnimation.play(pose,fire,left,scopeTranslation*0.4F,scopeAngle*0.6F);
             float x=left?0.56F:-0.56F,y=0.52F,h=scopeScale/2;
             var vertices=buffers.getBuffer(techguns.client.render.fx.LegacyFxRenderTypes.sprite(scopeTexture,false,true));
             var matrix=pose.last().pose();float top=scopeFlipY?0:1,bottom=1-top;
@@ -106,22 +98,6 @@ public final class BasicGunRenderer extends RenderItemBase {
             PistolMuzzleFlash.render(pilot,pose,buffers,(Minecraft.getInstance().level.getGameTime()%30)/30F,context==ItemDisplayContext.FIRST_PERSON_LEFT_HAND||context==ItemDisplayContext.THIRD_PERSON_LEFT_HAND,third);pose.popPose();
         }
     }
-    public void renderVerification(ItemStack stack,PoseStack pose,MultiBufferSource buffers,float fire,float reload,float muzzle) {
-        renderVerification(stack,ItemDisplayContext.FIRST_PERSON_RIGHT_HAND,pose,buffers,fire,reload,muzzle);
-    }
-    public void renderVerification(ItemStack stack,ItemDisplayContext context,PoseStack pose,MultiBufferSource buffers,float fire,float reload,float muzzle) {
-        preview=true;this.fire=fire;this.reload=reload;this.muzzle=muzzle;this.charge=0;
-        try { renderWeapon(stack,context,pose,buffers,15728880,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY); }
-        finally { preview=false; }
-    }
-    public void renderScopeVerification(ItemStack stack,PoseStack pose,MultiBufferSource buffers) {
-        scopeVerification=true;try{renderVerification(stack,pose,buffers,0.35F,0,0);}finally{scopeVerification=false;}
-    }
-    public void renderChargeVerification(ItemStack stack,PoseStack pose,MultiBufferSource buffers) {
-        preview=true;fire=reload=muzzle=0;charge=1;
-        try{renderWeapon(stack,ItemDisplayContext.FIRST_PERSON_RIGHT_HAND,pose,buffers,15728880,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);}
-        finally{preview=false;charge=0;}
-    }
     @Override protected void setBaseRotation(PoseStack pose,ItemDisplayContext context) {
         if(obj) {pose.mulPose(Axis.YP.rotationDegrees(objRotation));return;}
         pose.mulPose(Axis.XP.rotationDegrees(-180));pose.mulPose(Axis.YP.rotationDegrees(rotation90?-90:180));
@@ -132,7 +108,7 @@ public final class BasicGunRenderer extends RenderItemBase {
         var entity=first?Minecraft.getInstance().player:third?GunRenderContext.holder():null;
         // Original RenderGunBase turns the weapon into the hand for non-aiming NPC models (CyberDemon).
         if(third&&entity instanceof techguns.api.npc.INPCTechgunsShooter shooter&&!shooter.hasWeaponArmPose())pose.mulPose(Axis.XP.rotationDegrees(90));
-        if(!preview) {
+        {
             fire=reload=muzzle=charge=0;
             if(entity instanceof techguns.entities.npcs.GenericNPC npc){
                 var gun=(GenericGun)stack.getItem();float partial=Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
@@ -154,7 +130,8 @@ public final class BasicGunRenderer extends RenderItemBase {
         }
         if(first&&charge>0)pose.translate(0,0,chargeTranslation*charge);
         if(reload>0) (first?reloadAnimation:reloadThirdAnimation).play(pose,reload,left,first?reloadTranslation:reloadThirdTranslation,first?reloadAngle:reloadThirdAngle);
-        else if(fire>0) recoilAnimation.play(pose,fire,left,first?recoilTranslation:0,first?recoilAngle:5);
+        // first person: the muzzle kicks up but the weapon no longer slides back towards the camera
+        else if(fire>0 && stack.getItem()!=TGuns.powerhammer.get()) recoilAnimation.play(pose,fire,left,0,first?recoilAngle:5);
     }
     @Override protected void renderContents(ItemDisplayContext context,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         var gun=(GenericGun)stack.getItem();var activeTexture=texture;
@@ -180,7 +157,8 @@ public final class BasicGunRenderer extends RenderItemBase {
                 if(head==1)vertices=new techguns.client.models.TintedVertexConsumer(vertices,0.9F,0.55F,1);
                 else if(head==2)vertices=new techguns.client.models.TintedVertexConsumer(vertices,0.4F,0.4F,0.4F);
             }
-            model.renderModel(pose,vertices,light,overlay,context,context.firstPerson()?Minecraft.getInstance().player:GunRenderContext.holder(),gun.getCurrentAmmo(stack),reload,part,fire,charge);
+            model.renderModel(pose,vertices,light,overlay,context,context.firstPerson()?Minecraft.getInstance().player:GunRenderContext.holder(),gun.getCurrentAmmo(stack),reload,part,ToolMotion.progress(fire,gun,context),charge);
         }
+        if(context.firstPerson())FirstPersonGunArms.render(gun,context==ItemDisplayContext.FIRST_PERSON_LEFT_HAND,pose,buffers,light,fire,reload);
     }
 }

@@ -21,6 +21,7 @@ public final class GunRenderContext {
     @SubscribeEvent public static void after(RenderLivingEvent.Post<?,?> event) { holder=null; }
     public static LivingEntity holder() { return holder; }
     @SubscribeEvent public static void hand(RenderHandEvent event) {
+        FirstPersonGunArms.captureHandView(event.getPoseStack());
         var player=Minecraft.getInstance().player;
         if(player!=null && event.getHand()==InteractionHand.OFF_HAND && !GunManager.canUseOffhand(player)) event.setCanceled(true);
     }

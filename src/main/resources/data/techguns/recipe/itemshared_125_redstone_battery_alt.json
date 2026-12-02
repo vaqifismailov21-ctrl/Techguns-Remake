@@ -4,11 +4,17 @@
     {
       "item": "techguns:redstone_battery_empty"
     },
-    {
-      "tag": "c:dusts/redstone"
-    }
+    [
+      {
+        "tag": "c:dusts/redstone"
+      },
+      {
+        "item": "minecraft:redstone"
+      }
+    ]
   ],
   "result": {
     "id": "techguns:redstone_battery"
-  }
+  },
+  "category": "misc"
 }

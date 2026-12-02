@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "techguns:container_orange"
+    }
+  },
+  "result": {
+    "id": "techguns:slab_container_orange",
+    "count": 6
+  }
+}

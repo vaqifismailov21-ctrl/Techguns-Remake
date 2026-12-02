@@ -27,14 +27,14 @@ public final class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     private static final EquipmentSlot[] ARMOR={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
     private static final String[] DYE_FAMILIES={"wool","concrete","concrete_powder","terracotta","stained_glass","stained_glass_pane","carpet"};
     private static final String[] COLORS={"white","orange","magenta","light_blue","yellow","lime","pink","gray","light_gray","cyan","purple","blue","brown","green","red","black"};
-    private final ResourceLocation texture;
+    private final ResourceLocation texture,background;
     private final int securityY;
     public BenchScreen(BenchMenu menu,Inventory inventory,Component title){
-        super(menu,inventory,title);texture=ResourceLocation.fromNamespaceAndPath("techguns","textures/gui/"+menu.bench.kind.texture()+"_gui.png");imageHeight=166;
+        super(menu,inventory,title);texture=ResourceLocation.fromNamespaceAndPath("techguns","textures/gui/"+menu.bench.kind.texture()+"_gui.png");background=ResourceLocation.fromNamespaceAndPath("techguns","textures/gui/ce_"+menu.bench.kind.texture()+"_gui.png");imageHeight=198;
         securityY=switch(menu.bench.kind){case CAMO->95+25;case REPAIR->10;default->SECURITY_Y;};
     }
     private void send(int id){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
-    private void text(String label,int id,int x,int y,int size){addRenderableWidget(Button.builder(Component.literal(label),b->send(id)).bounds(leftPos+x,topPos+y,size,size).build());}
+    private void text(String label,int id,int x,int y,int size){addRenderableWidget(LegacyButton.legacy(Component.literal(label),b->send(id)).bounds(leftPos+x,topPos+y,size,size).build());}
     private byte security(){return (byte)(menu.bench.access.restricted()?3:0);}
 
     @Override protected void init(){
@@ -60,7 +60,7 @@ public final class BenchScreen extends AbstractContainerScreen<BenchMenu> {
 
     @Override protected void renderBg(GuiGraphics graphics,float partial,int mouseX,int mouseY){
         int k=leftPos,l=topPos;
-        graphics.blit(texture,k,l,0,0,imageWidth,imageHeight);
+        graphics.blit(background,k,l,0,0,imageWidth,imageHeight);
         drawSecurityPanel(graphics,k,l,securityY);
         switch(menu.bench.kind){
             case CAMO->{
@@ -113,7 +113,11 @@ public final class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     /** UpgradeBenchGui.drawXPText: three darkened copies behind the coloured text, like the anvil. */
     private void xpText(GuiGraphics graphics,String s,int x,int y,int color){
         int j=-16777216|(color&16579836)>>2|color&-16777216;
-        graphics.drawString(font,s,x,y+1,j,false);graphics.drawString(font,s,x+1,y,j,false);graphics.drawString(font,s,x+1,y+1,j,false);graphics.drawString(font,s,x,y,color,false);
+        // long translations are shrunk to stay inside the panel
+        int room=imageWidth-7-x,width=font.width(s);var pose=graphics.pose();pose.pushPose();pose.translate(x,y,0);
+        if(width>room){float f=room/(float)width;pose.translate(0,(1-f)*font.lineHeight/2,0);pose.scale(f,f,1);}
+        graphics.drawString(font,s,0,1,j,false);graphics.drawString(font,s,1,0,j,false);graphics.drawString(font,s,1,1,j,false);graphics.drawString(font,s,0,0,color,false);
+        pose.popPose();
     }
     private static int camoNumber(ItemStack stack){return !stack.isEmpty()&&stack.getItem() instanceof ICamoChangeable camo?camo.getCurrentCamoIndex(stack)+1:0;}
     /** Original metadata of the sixteen-colour blocks handled by the plain camo bench recipes. */

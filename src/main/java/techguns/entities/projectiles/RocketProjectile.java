@@ -16,6 +16,8 @@ public class RocketProjectile extends GenericProjectile {
     public RocketProjectile(EntityType<? extends RocketProjectile> type,Level level) {super(type,level);}
     public RocketProjectile(Level level,LivingEntity owner,float damage,float speed,int ttl,float spread,float inner,float outer,float minimum,float penetration,boolean blocks,EnumBulletFirePos side,String variant) {
         this(variant.equals("nuke")?TGEntities.ROCKET_NUKE.get():variant.equals("high_velocity")?TGEntities.ROCKET_HV.get():TGEntities.ROCKET.get(),level);
+        if (owner instanceof techguns.entities.npcs.AttackHelicopter)
+            getPersistentData().putBoolean("TechgunsHelicopterRocket", true);
         float factor=isNuclear()?5:isHighVelocity()?0.75F:1;
         init(owner,damage*(isNuclear()?5:1),speed*(isHighVelocity()?2:1),isHighVelocity()?Math.round(ttl*0.75F):ttl,spread,inner*factor,outer*factor,minimum*(isNuclear()?5:1),penetration,blocks,side);
     }
@@ -23,9 +25,16 @@ public class RocketProjectile extends GenericProjectile {
     public boolean isHighVelocity() {return getType()==TGEntities.ROCKET_HV.get();}
     protected double blockFactor() {return 0.5;}
     protected String explosionEffect() {return isNuclear()?"NukeExplosion":"RocketExplosion";}
+    @Override protected void onStoppedInWater() { explodeRocket(); }
+    private TGExplosion createExplosion() {
+        if (getPersistentData().getBoolean("TechgunsHelicopterRocket") || getShooter() instanceof techguns.entities.npcs.AttackHelicopter)
+            return new HelicopterRocketExplosion(level(), getShooter(), this, damage);
+        return new TGExplosion(level(),getShooter(),this,getX(),getY(),getZ(),damage,damageMin,damageDropStart,damageDropEnd,blockdamage?blockFactor():0);
+    }
+
     protected void explodeRocket() {
         if(!level().isClientSide) {
-            var explosion=new TGExplosion(level(),getShooter(),this,getX(),getY(),getZ(),damage,damageMin,damageDropStart,damageDropEnd,blockdamage?blockFactor():0);
+            var explosion=createExplosion();
             if(isNuclear()) {explosion.blockDropChance=0.05F;explosion.setDmgSrc(getProjectileDamageSource());}
             explosion.doExplosion(!isNuclear());
             TGProjectilePackets.effect(this,explosionEffect(),position(),0,0);

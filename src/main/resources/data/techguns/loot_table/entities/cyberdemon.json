@@ -2,19 +2,17 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "name": "cyberneticparts",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 1,
-          "name": "techguns:cyberneticparts",
+          "name": "techguns:blueprints",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
+                "min": 2,
                 "max": 3
               }
             }
@@ -35,12 +33,10 @@
       ]
     },
     {
-      "name": "blaze_rod",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 1,
           "name": "minecraft:blaze_rod",
           "functions": [
             {
@@ -77,12 +73,10 @@
       ]
     },
     {
-      "name": "ghast_tear",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "weight": 1,
           "name": "minecraft:ghast_tear",
           "functions": [
             {

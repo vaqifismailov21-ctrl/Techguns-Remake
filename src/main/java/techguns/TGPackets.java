@@ -23,7 +23,7 @@ import techguns.keybind.TGKeybindsID;
 
 /** Direction-restricted packets; inventory contents are only sent by the server. */
 public final class TGPackets {
-    private static final String PROTOCOL = "8";
+    private static final String PROTOCOL = "9";
     public static final SimpleChannel NETWORK = new SimpleChannel(Techguns.MODID, PROTOCOL);
 
     public record OpenInventory() {}
@@ -45,6 +45,7 @@ public final class TGPackets {
         techguns.deatheffects.DeathEffectEvents.register();
         TGProjectilePackets.register();
         TGWeaponPackets.register();
+        techguns.power.wire.WirePackets.register();
         NETWORK.messageBuilder(OpenInventory.class, 0, NetworkDirection.PLAY_TO_SERVER)
                 .encoder((message, buffer) -> {}).decoder(buffer -> new OpenInventory())
                 .consumerMainThread((message, context) -> {
@@ -115,6 +116,13 @@ public final class TGPackets {
             case TGKeybindsID.TOGGLE_HUD -> {
                 data.showTGHudElements = !data.showTGHudElements;
                 label = "techguns.tgguitooltip.togglehud"; state = data.showTGHudElements;
+            }
+            case TGKeybindsID.TOGGLE_AMMO_TYPE -> {
+                for (var hand : net.minecraft.world.InteractionHand.values()) {
+                    var stack = player.getItemInHand(hand);
+                    if (stack.getItem() instanceof techguns.items.guns.GenericGun gun) { gun.toggleAmmoType(stack, player, hand); return; }
+                }
+                return;
             }
             case TGKeybindsID.JETPACK_BOOST_START -> { data.setJumpkeyPressed(true); return; }
             case TGKeybindsID.JETPACK_BOOST_STOP -> { data.setJumpkeyPressed(false); return; }

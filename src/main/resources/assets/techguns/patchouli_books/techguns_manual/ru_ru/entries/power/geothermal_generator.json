@@ -1,0 +1,48 @@
+{
+  "name": "Геотермальная электростанция",
+  "icon": "techguns:geothermal_plant",
+  "category": "techguns:power",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Два слоя $(item)корпусов$() 3x3, контроллер — внизу посередине передней стороны. Нажми $(thing)ПКМ по контроллеру$(), чтобы собрать."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Геотермальная электростанция",
+      "multiblock": {
+        "mapping": {
+          "0": "techguns:geothermal_plant[facing=west]",
+          "C": "techguns:plant_casing"
+        },
+        "pattern": [
+          [
+            "CCC",
+            "CCC",
+            "CCC"
+          ],
+          [
+            "CCC",
+            "0CC",
+            "CCC"
+          ]
+        ]
+      },
+      "enable_visualize": true
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Станция берёт тепло лавы под собой: каждый $(thing)источник лавы$() в объёме 5x5x3 сразу под ней даёт $(thing)15 FE/т$(), до ~1100 FE/т. Лава не тратится. Строй прямо над лавовым озером.",
+      "title": "Работа"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "techguns:geothermal_plant"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "techguns:plant_casing"
+    }
+  ]
+}

@@ -42,7 +42,8 @@ public final class CapabilityEventHandler {
     @SubscribeEvent public static void death(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             var data = TGExtendedPlayer.get(player);
-            data.foodleft = 0; data.lastSaturation = 0; data.addRadiation(-200); data.markDirty();
+            if (data != null) { data.lockOnEntity = null; data.lockOnTicks = 0; } // death forgets the missile lock
+            data.foodleft = 0; data.lastSaturation = 0; data.addRadiation(-TGRadiationSystem.RADLOST_ON_DEATH); data.markDirty();
         }
     }
     @SubscribeEvent public static void drops(LivingDropsEvent event) {
@@ -77,6 +78,7 @@ public final class CapabilityEventHandler {
         }
         if (p instanceof ServerPlayer player) {
             TGAutoFoodHandler.tick(player, data);
+            techguns.events.TGAutoHealHandler.tick(player, data);
             TGRadiationSystem.tickPlayer(player, data);
             data.detectEquipmentChanges();
             if (data.needsSync()) {

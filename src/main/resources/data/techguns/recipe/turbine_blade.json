@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " PP",
+    "PSP",
+    "SP "
+  ],
+  "key": {
+    "P": {
+      "tag": "c:sheets/plastic"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "techguns:turbine_blade",
+    "count": 1
+  }
+}

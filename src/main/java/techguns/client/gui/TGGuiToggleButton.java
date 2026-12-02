@@ -29,7 +29,7 @@ public final class TGGuiToggleButton extends AbstractButton {
             case 0 -> data.showTGHudElements; case 1 -> data.enableNightVision; case 2 -> data.enableSafemode;
             case 3 -> data.enableStepAssist; default -> data.enableJetpack;
         };
-        graphics.blitSprite(net.minecraft.resources.ResourceLocation.withDefaultNamespace(isHoveredOrFocused() ? "widget/button_highlighted" : "widget/button"), getX(), getY(), width, height);
+        LegacyButton.drawBackground(graphics, getX(), getY(), width, height, LegacyButton.state(this));
         int textureY = type * 7 + (type > 3 ? 14 : 0);
         graphics.blit(TGPlayerInventoryScreen.TEXTURE, getX() + 2, getY() + 2, 242 + (enabled ? 7 : 0), textureY, 7, 7);
         setTooltip(Tooltip.create(Component.translatable("techguns.tgguitooltip." + LABELS[type])

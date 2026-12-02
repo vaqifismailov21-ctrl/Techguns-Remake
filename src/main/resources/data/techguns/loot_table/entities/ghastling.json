@@ -7,7 +7,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:ghast_tear",
-          "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -22,8 +21,39 @@
               "enchantment": "minecraft:looting",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 0,
-                "max": 1
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "techguns:rocket",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "enchantment": "minecraft:looting",
+              "unenchanted_chance": 0.5,
+              "enchanted_chance": {
+                "type": "minecraft:linear",
+                "base": 0.55,
+                "per_level_above_first": 0.05
               }
             }
           ]
@@ -36,7 +66,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:gunpowder",
-          "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -51,8 +80,8 @@
               "enchantment": "minecraft:looting",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 0,
-                "max": 1
+                "min": 1,
+                "max": 3
               }
             }
           ]

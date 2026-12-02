@@ -23,6 +23,20 @@ public final class TGCapabilityRegistration {
         Capabilities.register(event, PowerBlocks.LIQUID_GENERATOR_ENTITY.get());
         Capabilities.register(event, PowerBlocks.SOLAR_PANEL_ENTITY.get());
         Capabilities.register(event, PowerBlocks.ENERGY_CELL_ENTITY.get());
+        Capabilities.register(event, PowerBlocks.GEOTHERMAL_GENERATOR_ENTITY.get());
+        Capabilities.register(event, PowerBlocks.NUCLEAR_GENERATOR_ENTITY.get());
+        Capabilities.register(event, techguns.fluids.FluidPipes.ENTITY.get());
+        Capabilities.register(event, techguns.fluids.FluidPipes.TANK_ENTITY.get());
+        Capabilities.register(event, PowerBlocks.ENERGY_CABLE_ENTITY.get());
+        Capabilities.register(event, PowerBlocks.FLOODLIGHT_ENTITY.get());
+        Capabilities.register(event, techguns.power.plant.PlantBlocks.PART_ENTITY.get());
+        Capabilities.register(event, techguns.power.plant.PlantBlocks.HUB_ENTITY.get());
+        Capabilities.register(event, techguns.power.plant.PlantBlocks.WIND_ENTITY.get());
+        Capabilities.register(event, techguns.power.plant.PlantBlocks.GEOTHERMAL_ENTITY.get());
+        Capabilities.register(event, techguns.power.plant.PlantBlocks.FISSION_ENTITY.get());
+        Capabilities.register(event, techguns.power.plant.PlantBlocks.FUSION_ENTITY.get());
+        Capabilities.register(event, techguns.power.wire.WireBlocks.CONNECTOR_ENTITY.get());
+        Capabilities.register(event, techguns.power.wire.WireBlocks.TRANSFORMER_ENTITY.get());
         // BucketItem subclasses do not get NeoForge's automatic bucket handler.
         event.registerItem(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM, (stack, ctx) -> new FluidBucketWrapper(stack),
                 TGFluids.OIL_BUCKET.get(), TGFluids.ACID_BUCKET.get());

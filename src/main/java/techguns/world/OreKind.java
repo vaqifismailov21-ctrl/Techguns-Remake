@@ -6,10 +6,10 @@ import techguns.TGConfig;
 /** Values from EnumOreType and OreGenerator; original absolute Y ranges are retained. */
 public enum OreKind {
     COPPER(4,1,0,5,3,12,5,80,()->TGConfig.doOreGenCopper),
-    TIN(4,1,0,4,3,10,5,60,()->TGConfig.doOreGenTin),
-    LEAD(6,2,0,4,2,8,5,50,()->TGConfig.doOreGenLead),
-    TITANIUM(8,3,0,4,4,5,4,32,()->TGConfig.doOreGenTitanium),
-    URANIUM(7,2,4,4,2,4,4,24,()->TGConfig.doOreGenUranium);
+    TIN(4,1,0,4,3,10,-24,60,()->TGConfig.doOreGenTin),
+    LEAD(6,2,0,4,2,8,-48,50,()->TGConfig.doOreGenLead),
+    TITANIUM(8,3,0,4,4,5,-48,32,()->TGConfig.doOreGenTitanium),
+    URANIUM(7,2,4,4,2,4,-56,24,()->TGConfig.doOreGenUranium);
 
     public final float hardness;
     public final int miningLevel,light,veinBase,veinRandom,attempts,minY,maxY;

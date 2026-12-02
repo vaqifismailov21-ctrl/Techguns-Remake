@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "TWT"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:nuggets/copper"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "result": {
+    "id": "techguns:wire_connector_copper",
+    "count": 4
+  }
+}

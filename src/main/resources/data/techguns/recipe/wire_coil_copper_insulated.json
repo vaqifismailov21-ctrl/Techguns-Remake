@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "techguns:wire_coil_copper"
+    },
+    {
+      "item": "techguns:wire_coil_copper"
+    },
+    {
+      "item": "techguns:wire_coil_copper"
+    },
+    {
+      "item": "techguns:wire_coil_copper"
+    },
+    {
+      "tag": "c:item_rubber"
+    }
+  ],
+  "result": {
+    "id": "techguns:wire_coil_copper_insulated",
+    "count": 4
+  }
+}

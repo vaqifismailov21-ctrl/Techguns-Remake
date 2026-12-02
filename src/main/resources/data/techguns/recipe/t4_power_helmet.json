@@ -1,0 +1,22 @@
+{
+  "type": "techguns:copy_nbt",
+  "pattern": [
+    "isi",
+    "sfs"
+  ],
+  "key": {
+    "i": {
+      "item": "techguns:reinforced_electric_engine"
+    },
+    "s": {
+      "item": "techguns:platepowermk2"
+    },
+    "f": {
+      "item": "techguns:t3_power_helmet"
+    }
+  },
+  "result": {
+    "id": "techguns:t4_power_helmet",
+    "count": 1
+  }
+}

@@ -24,14 +24,29 @@ public final class ClientModEvents {
     public static final KeyMapping STEP_ASSIST = key("toggleStepassist", GLFW.GLFW_KEY_V);
     public static final KeyMapping JETPACK = key("toggleJetpack", GLFW.GLFW_KEY_J);
     public static final KeyMapping RELOAD = key("forceReload", GLFW.GLFW_KEY_R);
+    public static final KeyMapping SWITCH_AMMO = key("switchAmmo", GLFW.GLFW_KEY_G);
+    /** Active only while a gun is held, so the default mouse buttons do not show as clashing with attack and use. */
+    public static final net.neoforged.neoforge.client.settings.IKeyConflictContext GUN_HELD = new net.neoforged.neoforge.client.settings.IKeyConflictContext() {
+        @Override public boolean isActive() {
+            var player = net.minecraft.client.Minecraft.getInstance().player;
+            return net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME.isActive() && player != null
+                    && (player.getMainHandItem().getItem() instanceof techguns.items.guns.GenericGun || player.getOffhandItem().getItem() instanceof techguns.items.guns.GenericGun);
+        }
+        @Override public boolean conflicts(net.neoforged.neoforge.client.settings.IKeyConflictContext other) { return false; }
+    };
+    /** Fire (main hand) and aim / fire off hand; mouse buttons by default, any key or button can be bound. */
+    public static final KeyMapping SHOOT = new KeyMapping("techguns.key.shoot", GUN_HELD, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "techguns.key.categories.techguns");
+    public static final KeyMapping AIM = new KeyMapping("techguns.key.shootSecondary", GUN_HELD, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "techguns.key.categories.techguns");
     private static KeyMapping key(String name, int code) { return new KeyMapping("techguns.key." + name, InputConstants.Type.KEYSYM, code, "techguns.key.categories.techguns"); }
     @SubscribeEvent public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(NIGHT_VISION); event.register(SAFE_MODE); event.register(STEP_ASSIST); event.register(JETPACK);
-        event.register(RELOAD);
+        event.register(RELOAD); event.register(SWITCH_AMMO); event.register(SHOOT); event.register(AIM);
     }
     @SubscribeEvent public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
         event.register(TGMenuTypes.PLAYER_INVENTORY.get(), TGPlayerInventoryScreen::new);
         event.register(TGMenuTypes.MACHINE.get(),techguns.client.gui.MachineScreen::new);
+        event.register(techguns.power.plant.PlantBlocks.MENU.get(),techguns.client.gui.PlantScreen::new);
+        techguns.power.PowerBlocks.clientTick=techguns.client.audio.PowerSounds::tick;
         event.register(techguns.power.PowerBlocks.GENERATOR_MENU.get(),techguns.client.gui.GeneratorScreen::new);
         event.register(TGMenuTypes.TURRET.get(),techguns.client.gui.TurretScreen::new);
         event.register(TGMenuTypes.ORE_DRILL.get(),techguns.client.gui.OreDrillScreen::new);
@@ -40,6 +55,8 @@ public final class ClientModEvents {
         event.register(TGMenuTypes.CHARGE.get(),techguns.client.gui.ChargeScreen::new);
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) { event.enqueueWork(() -> {
+        if(net.neoforged.fml.ModList.get().isLoaded("jeresources"))techguns.plugins.jer.TechgunsJerPlugin.registerDirectly();
+        techguns.items.guns.GenericGun.ammoSwitchKey=SWITCH_AMMO::getTranslatedKeyMessage;
         techguns.TGArmors.SHIELDS.values().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(item.get(),
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Techguns.MODID, "blocking"),
                 (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0));
@@ -51,7 +68,21 @@ public final class ClientModEvents {
         event.registerEntityRenderer(techguns.TGSpecialNpcs.HELICOPTER.get(),techguns.client.render.entities.npcs.HelicopterRenderer::new);
         techguns.TGNpcs.TYPES.forEach((id,type)->event.registerEntityRenderer(type.get(),context->new techguns.client.render.entities.npcs.NpcRenderer(context,id)));
         event.registerBlockEntityRenderer(techguns.TGDoors.ENTITY.get(),techguns.client.render.tileentities.LargeDoorRenderer::new);
+        event.registerBlockEntityRenderer(techguns.fluids.FluidPipes.TANK_ENTITY.get(),techguns.client.render.tileentities.FluidTankRenderer::new);
         event.registerBlockEntityRenderer(techguns.TGMachines.ENTITY.get(),techguns.client.render.tileentities.ProcessingMachineRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.PowerBlocks.FUEL_GENERATOR_ENTITY.get(),techguns.client.render.tileentities.PowerRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.PowerBlocks.LIQUID_GENERATOR_ENTITY.get(),techguns.client.render.tileentities.PowerRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.PowerBlocks.GEOTHERMAL_GENERATOR_ENTITY.get(),techguns.client.render.tileentities.PowerRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.PowerBlocks.NUCLEAR_GENERATOR_ENTITY.get(),techguns.client.render.tileentities.PowerRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.PowerBlocks.SOLAR_PANEL_ENTITY.get(),techguns.client.render.tileentities.PowerRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.PowerBlocks.ENERGY_CELL_ENTITY.get(),techguns.client.render.tileentities.PowerRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.plant.PlantBlocks.WIND_ENTITY.get(),techguns.client.render.tileentities.PlantRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.wire.WireBlocks.PYLON_ENTITY.get(),techguns.client.render.tileentities.PylonRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.plant.PlantBlocks.HUB_ENTITY.get(),techguns.client.render.tileentities.RotorHubRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.plant.PlantBlocks.GEOTHERMAL_ENTITY.get(),techguns.client.render.tileentities.PlantRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.plant.PlantBlocks.FISSION_ENTITY.get(),techguns.client.render.tileentities.PlantRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.plant.PlantBlocks.FUSION_ENTITY.get(),techguns.client.render.tileentities.PlantRenderer::new);
+        event.registerBlockEntityRenderer(techguns.power.PowerBlocks.FLOODLIGHT_ENTITY.get(),techguns.client.render.tileentities.PowerRenderer::new);
         event.registerBlockEntityRenderer(techguns.TGTurrets.ENTITY.get(),techguns.client.render.tileentities.TurretBaseRenderer::new);
         event.registerEntityRenderer(techguns.TGTurrets.TURRET.get(),techguns.client.render.entities.npcs.NPCTurretRenderer::new);
         event.registerBlockEntityRenderer(techguns.TGOreDrill.MASTER.get(),techguns.client.render.tileentities.OreDrillRenderer::new);
@@ -81,6 +112,8 @@ public final class ClientModEvents {
     @SubscribeEvent public static void reload(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> techguns.client.particle.BulletImpactEffects.reload());
         event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> techguns.client.particle.WeaponEffects.reload());
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) techguns.client.render.bbmodel.PlantCustomModels::reload);
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) techguns.client.render.tileentities.PlantAtlas::reload);
     }
     private ClientModEvents() {}
 }

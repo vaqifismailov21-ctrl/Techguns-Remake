@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "Techguns game tests only: the flat test overworld also plans the Techguns structure sets, as the normal test world of the 1.20.1 build did",
+    "pack_format": 48
+  }
+}

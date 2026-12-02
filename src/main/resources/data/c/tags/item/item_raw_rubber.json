@@ -1,6 +1,1 @@
-{
-  "replace": false,
-  "values": [
-    "techguns:rawrubber"
-  ]
-}
+{"replace":false,"values":["techguns:rawrubber",{"id":"#c:raw_rubber","required":false}]}

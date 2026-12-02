@@ -27,6 +27,8 @@ import techguns.tileentities.TurretTileEnt;
 
 /** The original BasicMachine turret variant: an invisible block rendered by its tile renderer, owned and wrenchable. */
 public final class TurretBlock extends BaseEntityBlock {
+    /** Menus open from use() with the block position; the vanilla spectator path opened them without it and the client crashed. */
+    @Override public net.minecraft.world.MenuProvider getMenuProvider(net.minecraft.world.level.block.state.BlockState state,net.minecraft.world.level.Level level,net.minecraft.core.BlockPos pos){return null;}
     /** 1.21.1 block codec (blocks are never decoded from data; the codec returns this instance). */
     @Override protected com.mojang.serialization.MapCodec<TurretBlock> codec(){return com.mojang.serialization.MapCodec.unit(this);}
     public static final ItemAbility WRENCH=ItemAbility.get("wrench");
@@ -78,4 +80,8 @@ public final class TurretBlock extends BaseEntityBlock {
     /** Only the two original mounting directions exist. */
     public static Direction facingFor(Direction clickedFace){return clickedFace==Direction.DOWN?Direction.DOWN:Direction.UP;}
     public static Block create(){return new TurretBlock();}
+    /** Like the original machines (isOpaqueCube false): light and sky light pass, no ambient occlusion shadow. */
+    @Override public float getShadeBrightness(net.minecraft.world.level.block.state.BlockState state,net.minecraft.world.level.BlockGetter level,net.minecraft.core.BlockPos pos){return 1.0f;}
+    @Override public boolean propagatesSkylightDown(net.minecraft.world.level.block.state.BlockState state,net.minecraft.world.level.BlockGetter level,net.minecraft.core.BlockPos pos){return true;}
+    @Override public int getLightBlock(net.minecraft.world.level.block.state.BlockState state,net.minecraft.world.level.BlockGetter level,net.minecraft.core.BlockPos pos){return 0;}
 }

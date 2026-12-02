@@ -1,0 +1,31 @@
+{
+  "type": "techguns:blueprint_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "SCS",
+    "PQP"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "S": {
+      "item": "techguns:solar_panel_advanced"
+    },
+    "C": {
+      "tag": "c:circuits/elite"
+    },
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "Q": {
+      "tag": "c:storage_blocks/quartz"
+    }
+  },
+  "result": {
+    "id": "techguns:solar_panel_industrial",
+    "count": 1
+  },
+  "blueprint": "power_plants"
+}

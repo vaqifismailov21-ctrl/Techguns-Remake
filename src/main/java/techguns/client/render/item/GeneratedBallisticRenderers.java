@@ -129,10 +129,10 @@ final class GeneratedBallisticRenderers {
 					{0f,0f,0f}, 
 					{0f,0f,-0.05f} 
 				},0.2F,5F,new PistolMuzzleFlash.Specification(ResourceLocation.fromNamespaceAndPath("techguns","textures/fx/teslaflare01.png"),14,0F,0F,0.26F,-0.67F,0.5F,0F,0F,0F,0.12F,-0.65F,4,4,false,false)).parts(1).recoil(GunAnimation.genericRecoil));
-        result.put(TGuns.m4_infiltrator.get(),new BasicGunRenderer(new ModelM4Infiltrator(),"m4_uq_texture",false,1F,0.35F,new float[]{0.03125F,-0.1F,0F},new float[][]{
+        result.put(TGuns.m4_infiltrator.get(),new BasicGunRenderer(new ModelM4Infiltrator(),"m4_uq_texture",false,1F,0.29F,new float[]{0.03125F,-0.1F,0F},new float[][]{
 					{0f,0f,-0.05f}, 
 					{0f,0.01f,-0.1f}, 
-					{0f,0f,0f}, 
+					{0.05f,-0.03f,0f}, 
 					{0f,0f,0f}, 
 					{0f,0f,-0.05f} 
 				},0.1F,4F,null).parts(1).recoil(GunAnimation.genericRecoil).scope("testscope",3F,false).scopeRecoil(GunAnimation.scopeRecoil,0.05F,1F));
@@ -220,13 +220,13 @@ final class GeneratedBallisticRenderers {
 					{0f,0f,0f}, 
 					{0f,0f,-0.05f} 
 				},0.1F,4F,new PistolMuzzleFlash.Specification(ResourceLocation.fromNamespaceAndPath("techguns","textures/fx/laserflare02.png"),7,0F,0F,0.22F,-1.09F,0.75F,0F,0F,0F,0.14F,-0.82F,4,4,false,false)).parts(1).recoil(GunAnimation.genericRecoil));
-        result.put(TGuns.nucleardeathray.get(),new BasicGunRenderer(new ModelNDR(),"ndr",true,1.2F,0.4F,new float[]{1F,-0.2F,0.0037500000000000033F},new float[][]{
-					{0f,0.02f,0.09f}, 
-					{-0.01f,0.04f,0.3f}, 
-					{0.11f,-0.08f,0f}, 
+        result.put(TGuns.nucleardeathray.get(),new BasicGunRenderer(new ModelNDR(),"ndr",true,1.2F,0.32F,new float[]{1F,-0.2F,0.0037500000000000033F},new float[][]{
+					{0.1f,0.02f,-0.05f}, 
+					{-0.01f,0.04f,0.25f}, 
+					{0.11f,-0.08f,0.3f}, 
 					{0f,0f,0.15f}, 
 					{-0.23f,-0.08f,-0.05f} 
-				},0.025F,0.75F,new PistolMuzzleFlash.Specification(ResourceLocation.fromNamespaceAndPath("techguns","textures/fx/nukebeamflare.png"),16,0F,0F,0.19F,-0.91F,0.65F,0F,0F,0F,0.11F,-0.83F,4,4,false,false)).parts(1).recoil(GunAnimation.swayRecoil));
+				},0.025F,0.75F,new PistolMuzzleFlash.Specification(ResourceLocation.fromNamespaceAndPath("techguns","textures/fx/nukebeamflare.png"),16,0F,0F,0.19F,-0.65F,0.65F,0F,0F,0F,0.15F,-0.34F,4,4,false,false)).parts(1).recoil(GunAnimation.swayRecoil));
         result.put(TGuns.mac10.get(),new BasicGunRenderer(new ModelMac10(),"mac10texture",false,1.2F,0.55F,new float[]{0.03125F,-0.45F,-0.3F},new float[][]{
 					{0f,0f,-0.05f}, 
 					{0f,-0.10f,0.01f}, 
@@ -282,7 +282,7 @@ final class GeneratedBallisticRenderers {
 					{0.04f,-0.04f,0f}, 
 					{0f,0f,0f}, 
 					{-0.07f,0f,-0.05f} 
-				},0.15F,5F,new PistolMuzzleFlash.Specification(ResourceLocation.fromNamespaceAndPath("techguns","textures/fx/tfg_flare.png"),16,0F,0F,0.18F,-0.87F,0.9F,0F,0F,0F,0.09F,-1.14F,4,4,false,false)).parts(1).recoil(GunAnimation.genericRecoil).firstScale(0.45F).chargeTranslation(0.05F));
+				},0F,0F,new PistolMuzzleFlash.Specification(ResourceLocation.fromNamespaceAndPath("techguns","textures/fx/tfg_flare.png"),16,0F,0F,0.18F,-0.87F,0.9F,0F,0F,0F,0.09F,-1.14F,4,4,false,false)).parts(1).recoil(GunAnimation.genericRecoil).firstScale(0.45F).chargeTranslation(0F));
         result.put(TGuns.laserpistol.get(),new BasicGunRenderer(new ModelLaserPistol(),"laser_pistol",false,1.2F,0.7F,new float[]{0.03125F,-0.3F,-0.4F},new float[][]{
 					{0,0.09f,-0.02f}, 
 					{0.0f,-0.03f,0.0f}, 

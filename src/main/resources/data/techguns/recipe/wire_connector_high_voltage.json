@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "GWG",
+    "PGP"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/steel"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "W": {
+      "tag": "c:wires/gold"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "techguns:wire_connector_high_voltage",
+    "count": 2
+  }
+}

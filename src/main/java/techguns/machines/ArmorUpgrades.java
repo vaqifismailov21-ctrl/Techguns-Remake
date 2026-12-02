@@ -17,6 +17,7 @@ public final class ArmorUpgrades {
     public static Result result(ItemStack armor,ItemStack ingredient){var recipe=recipe(ingredient);if(!(armor.getItem() instanceof TGSuitArmor)||recipe==null)return new Result(ItemStack.EMPTY,0);
         var holder=techguns.util.TGItemNbt.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).get(recipe.enchantment).orElse(null);
         if(holder==null||!holder.value().canEnchant(armor))return new Result(ItemStack.EMPTY,0);
+        for(var present:armor.getEnchantments().keySet())if(!present.equals(holder)&&!Enchantment.areCompatible(holder,present))return new Result(ItemStack.EMPTY,0);
         int old=EnchantmentHelper.getItemEnchantmentLevel(holder,armor);if(old>=recipe.level)return new Result(ItemStack.EMPTY,0);var output=armor.copyWithCount(1);
         EnchantmentHelper.updateEnchantments(output,m->m.set(holder,recipe.level));return new Result(output,TGConfig.upgrade_xp_cost*(recipe.level-old));}
     private ArmorUpgrades(){}

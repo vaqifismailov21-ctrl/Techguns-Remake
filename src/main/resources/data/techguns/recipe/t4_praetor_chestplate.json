@@ -1,0 +1,23 @@
+{
+  "type": "techguns:copy_nbt",
+  "pattern": [
+    "s s",
+    "ifi",
+    "sss"
+  ],
+  "key": {
+    "i": {
+      "item": "techguns:reinforced_electric_engine"
+    },
+    "s": {
+      "item": "techguns:platepowerdoom"
+    },
+    "f": {
+      "item": "techguns:t3_miner_chestplate"
+    }
+  },
+  "result": {
+    "id": "techguns:t4_praetor_chestplate",
+    "count": 1
+  }
+}

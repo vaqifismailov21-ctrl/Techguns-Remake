@@ -8,11 +8,21 @@ version = mod_version
 base { archivesName = 'Techguns-1.21.1-NeoForge' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-def flag = { String name -> providers.gradleProperty(name).getOrElse('false').toBoolean() }
+def gp = { String name, String fallback -> providers.gradleProperty(name).getOrElse(fallback) }
+def flag = { String name -> gp(name, 'false').toBoolean() }
+
+// Keep verification compilation/resources separate from an interactive development client.
+if (flag('isolatedBuild')) {
+    layout.buildDirectory.set(layout.projectDirectory.dir('build-verification'))
+}
 
 repositories {
     maven { url = 'https://maven.blamejared.com' }   // Patchouli, JEI
     maven { url = 'https://maven.parchmentmc.org' }
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
 }
 
 neoForge {
@@ -25,13 +35,66 @@ neoForge {
     runs {
         configureEach {
             systemProperty 'forge.logging.console.level', 'info'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'techguns'
             logLevel = org.slf4j.event.Level.INFO
             gameDirectory = project.file('run')
         }
-        client { client() }
+        client {
+            client()
+            systemProperty 'techguns.verifyClientResources', gp('verifyClientResources', 'false')
+            systemProperty 'techguns.verifyWeaponVisuals', gp('verifyWeaponVisuals', 'false')
+        }
+        verificationClient {
+            client()
+            gameDirectory = project.file('run-verification')
+            systemProperty 'techguns.verifyClientResources', 'true'
+            systemProperty 'techguns.verifyWeaponVisuals', 'true'
+            systemProperty 'techguns.verifyAllItems', 'true'
+            systemProperty 'techguns.verificationExit', 'true'
+        }
+        // Screenshot client for the project page: 1920x1080, opens the singleplayer world "Showcase" of run-compare.
+        showcaseClient {
+            client()
+            gameDirectory = project.file('run-compare')
+            programArguments.addAll '--width', '1920', '--height', '1080', '--username', 'Dev', '--uuid', '380df991f603344ca090369bad2a924a', '--quickPlaySingleplayer', 'Showcase'
+        }
+        // Interactive client for visual checks: opens the singleplayer world "World" of run-compare.
+        compareClient {
+            client()
+            gameDirectory = project.file('run-compare')
+            programArguments.addAll '--width', '1280', '--height', '720', '--username', 'Dev', '--uuid', '380df991f603344ca090369bad2a924a', '--quickPlaySingleplayer', 'World'
+        }
+        fireClient {
+            client()
+            gameDirectory = project.file('run-fire-verification')
+            systemProperty 'techguns.verifyFireAll', 'true'
+            programArguments.addAll '--width', '1280', '--height', '720'
+        }
+        worldVerificationClient {
+            client()
+            gameDirectory = project.file('run-world-verification')
+            systemProperty 'techguns.verifyClientResources', 'true'
+            systemProperty 'techguns.verificationExit', 'true'
+            systemProperty 'techguns.verifyWeaponVisuals', 'false'
+            systemProperty 'techguns.verifyAllItems', 'false'
+            systemProperty 'techguns.verifyWorldInterfaces', 'true'
+            systemProperty 'techguns.skipScopeInput', gp('skipScopeInput', 'false')
+            systemProperty 'techguns.verifyManual', gp('verifyManual', 'false')
+            systemProperty 'techguns.verifyJei', gp('verifyJei', 'false')
+            programArguments.addAll '--width', '1280', '--height', '720'
+        }
         server {
             server()
             programArgument '--nogui'
+            // Natural world generation check (NaturalGenerationVerifier): -PnaturalGenerationMode=generate|reload runServer
+            if (providers.gradleProperty('naturalGenerationMode').isPresent()) {
+                gameDirectory = project.file(gp('naturalGenerationDirectory', 'run-natural-generation'))
+                systemProperty 'techguns.verifyNaturalGeneration', providers.gradleProperty('naturalGenerationMode').get()
+            }
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file(gp('gameTestDirectory', 'run-gametest'))
         }
         data {
             data()
@@ -54,13 +117,14 @@ configurations {
 dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    // Optional in the development client: gradlew runClient -PwithJei=true -PwithPatchouli=true
     if (flag('withJei')) {
         localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
     }
-    if (flag('withPatchouli')) {
+    if (flag('verifyPatchouli')) {
         localRuntime "vazkii.patchouli:Patchouli:${patchouli_version}"
     }
+    // TODO(1.21.1): test tools (Target Dummy, Moonlight) вЂ” pick the 1.21.1 NeoForge versions from Modrinth when needed.
+    // if (flag('withTestTools')) { localRuntime 'maven.modrinth:<project>:<version>' }
 
     // The Techguns manual is a Patchouli book. Patchouli (CC BY-NC-SA 3.0, by Vazkii) is shipped inside the mod jar
     // (Jar-in-Jar), so the book works without installing it separately; a newer separately installed Patchouli wins.
@@ -87,4 +151,28 @@ tasks.named('jar', Jar).configure {
 }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xmaxerrs', '5000'])
 }
+
+// Copies the full compile classpath (Minecraft + NeoForge with Mojang names, libraries, JEI API) into one folder.
+// Used to compile the port outside Gradle when Maven repositories are not reachable.
+tasks.register('exportClasspath', Copy) {
+    from configurations.compileClasspath
+    into layout.buildDirectory.dir('export-classpath')
+    doLast {
+        file(layout.buildDirectory.file('export-classpath/classpath.txt').get().asFile).text =
+            configurations.compileClasspath.files.collect { it.name }.join('\n')
+    }
+}
+
+// Game tests only: NeoForge 1.21.1 runs them in vanilla's flat test world (1.20.1 Forge used a normal world from
+// server.properties). This world datapack lets the flat overworld plan the Techguns structure sets too.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst {
+        def target = project.file(gp('gameTestDirectory', 'run-gametest') + '/world/datapacks/techguns-gametest-world')
+        project.copy { from 'src/gametest/world-datapack'; into target }
+    }
+}
+dependencies { compileOnly files('libs/jer-api-1.21.1-1.6.0.57.jar') }
+
+dependencies { compileOnly fileTree(dir: 'libs/apotheosis-compile', include: '*.jar') }

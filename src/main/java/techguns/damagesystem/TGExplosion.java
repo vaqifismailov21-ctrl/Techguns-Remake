@@ -62,6 +62,12 @@ public class TGExplosion {
         this.position = new Vec3(this.x, this.y, this.z);
         this.explosionDummy = new Explosion(world, exploder, x, y, z, (float)Math.max(primaryRadius, secondaryRadius), false, this.damagesTerrain?Explosion.BlockInteraction.DESTROY:Explosion.BlockInteraction.KEEP);
     }
+    protected double damageAt(double distance) {
+        if (distance <= primaryRadius) return primaryDamage;
+        if (distance <= secondaryRadius) return secondaryDamage + ((distance-primaryRadius)/(secondaryRadius-primaryRadius)) * (primaryDamage-secondaryDamage);
+        return 0;
+    }
+
     public TGExplosion setDmgSrc(TGDamageSource src) {
     	this.dmgSrc=src;
     	return this;
@@ -110,9 +116,7 @@ public class TGExplosion {
                             BlockPos blockpos = BlockPos.containing(x +px, y +py, z +pz);
                             BlockState iblockstate = this.world.getBlockState(blockpos);
                             double distance = this.position.distanceTo(new Vec3(blockpos.getX()+0.5,blockpos.getY()+0.5,blockpos.getZ()+0.5));
-                            if (distance <= primaryRadius) explosionPower = primaryDamage;
-                            else if (distance <= secondaryRadius) explosionPower = secondaryDamage + ((distance-primaryRadius)/(secondaryRadius-primaryRadius)) * (primaryDamage-secondaryDamage);
-                            else explosionPower = 0.0;
+                            explosionPower = damageAt(distance);
                             float resistance = 0.0f;
                             if (!iblockstate.isAir())
                             {
@@ -170,9 +174,7 @@ public class TGExplosion {
 	            double damage;     
 	            
 	            double distance = this.position.distanceTo(new Vec3(entity.getX(), entity.getEyeY(), entity.getZ()));
-	            if (distance <= primaryRadius) damage = primaryDamage;
-	            else if (distance <= secondaryRadius) damage = secondaryDamage + ((distance-primaryRadius)/(secondaryRadius-primaryRadius)) * (primaryDamage-secondaryDamage);
-	            else damage = 0.0;
+	            damage = damageAt(distance);
             	
             	
 	            if (damage > 0.0) {

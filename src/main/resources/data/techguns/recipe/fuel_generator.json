@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "techguns:blueprint_shaped",
   "category": "misc",
   "pattern": [
     "PPP",
     "MFM",
-    "PCP"
+    "WCW"
   ],
   "key": {
     "P": {
@@ -16,12 +16,16 @@
     "F": {
       "item": "minecraft:furnace"
     },
+    "W": {
+      "tag": "c:wires/copper"
+    },
     "C": {
-      "item": "techguns:circuitboard"
+      "item": "techguns:coil"
     }
   },
   "result": {
     "id": "techguns:fuel_generator",
     "count": 1
-  }
+  },
+  "blueprint": "generators"
 }

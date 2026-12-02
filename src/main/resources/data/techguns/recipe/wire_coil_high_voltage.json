@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RWR",
+    "WPW",
+    "RWR"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "R": {
+      "tag": "c:sheets/plastic"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "techguns:wire_coil_high_voltage",
+    "count": 4
+  }
+}

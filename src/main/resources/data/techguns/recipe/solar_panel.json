@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "techguns:blueprint_shaped",
   "category": "misc",
   "pattern": [
     "GGG",
     "LCL",
-    "PRP"
+    "PWP"
   ],
   "key": {
     "G": {
@@ -19,12 +19,13 @@
     "P": {
       "tag": "c:plates/iron"
     },
-    "R": {
-      "tag": "c:dusts/redstone"
+    "W": {
+      "tag": "c:wires/copper"
     }
   },
   "result": {
     "id": "techguns:solar_panel",
     "count": 1
-  }
+  },
+  "blueprint": "generators"
 }
