@@ -1,3 +1,8 @@
+# 1.19.2 — 2.0.2.0-port.1-fix.14
+
+- Fixed jetpacks continuing to lift players after death and respawn. Releasing jump stops thrust, and the jetpack can be switched off while boosting without reconnecting.
+- Restored vanilla pickaxe requirements for ore drops. Iron pickaxes can mine diamond, emerald, gold and redstone ores, including their deepslate variants.
+
 # 1.19.2 � 2.0.2.0-port.1-fix.12
 
 ## Changes
