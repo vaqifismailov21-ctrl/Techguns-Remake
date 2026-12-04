@@ -109,8 +109,8 @@ public final class TGPackets {
                 label = "techguns.armorTooltip.stepassist"; state = data.enableStepAssist;
             }
             case TGKeybindsID.TOGGLE_JETPACK -> {
-                if (data.isJumpkeyPressed()) return;
                 data.enableJetpack = !data.enableJetpack;
+                if (!data.enableJetpack) data.setJumpkeyPressed(false);
                 label = "techguns.msg.enablejetpack"; state = data.enableJetpack;
             }
             case TGKeybindsID.TOGGLE_HUD -> {
@@ -124,7 +124,10 @@ public final class TGPackets {
                 }
                 return;
             }
-            case TGKeybindsID.JETPACK_BOOST_START -> { data.setJumpkeyPressed(true); return; }
+            case TGKeybindsID.JETPACK_BOOST_START -> {
+                data.setJumpkeyPressed(player.isAlive() && data.enableJetpack && data.hasJetpackEquipped());
+                return;
+            }
             case TGKeybindsID.JETPACK_BOOST_STOP -> { data.setJumpkeyPressed(false); return; }
             case TGKeybindsID.JETPACK_FORWARD_START -> { data.isForwardKeyPressed = true; return; }
             case TGKeybindsID.JETPACK_FORWARD_STOP -> { data.isForwardKeyPressed = false; return; }

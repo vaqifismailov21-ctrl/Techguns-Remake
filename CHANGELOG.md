@@ -1,3 +1,7 @@
+# 1.21.1 — 2.0.2.0-port.1-fix.14
+
+- Fixed jetpacks continuing to lift players after death and respawn. Releasing jump stops thrust, and the jetpack can be switched off while boosting without reconnecting.
+
 # 1.21.1 � 2.0.2.0-port.1-fix.13
 
 ## Changes

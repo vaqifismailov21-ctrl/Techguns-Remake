@@ -29,6 +29,9 @@ public final class EquipmentEvents {
         if(false||!event.getEntity().isAlive())return;var player=event.getEntity();
         var state=TGExtendedPlayer.find(player).orElse(null);if(state==null)return;
         var back=state.tg_inventory.getItem(1);
+        if (state.isJumpkeyPressed() && (!state.enableJetpack || !state.hasJetpackEquipped())) {
+            state.setJumpkeyPressed(false);
+        }
         if(!(back.getItem() instanceof AccessoryItem device&&(device.kind==AccessoryItem.Kind.GLIDER||device.kind==AccessoryItem.Kind.JETPACK&&back.getDamageValue()<back.getMaxDamage())))state.isGliding=false;
         flight(player,state);
         if(player.level().isClientSide)return;

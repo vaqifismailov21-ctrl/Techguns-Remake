@@ -60,6 +60,10 @@ public final class TGExtendedPlayer implements ITGExtendedPlayer {
     public void setLoopSoundDelay(InteractionHand hand, int delay) {
         if (hand == InteractionHand.MAIN_HAND) loopSoundDelayMainhand = delay; else loopSoundDelayOffhand = delay;
     }
+    public boolean hasJetpackEquipped() {
+        return tg_inventory.getItem(1).getItem() instanceof techguns.items.armors.AccessoryItem accessory
+                && accessory.kind == techguns.items.armors.AccessoryItem.Kind.JETPACK;
+    }
     public boolean isJumpkeyPressed() { return jumpKeyPressed; }
     public void setJumpkeyPressed(boolean value) { if (value != jumpKeyPressed) { jumpKeyPressed = value; markDirty(); } }
     public boolean isChargingWeapon() { return chargingWeapon; }
@@ -108,7 +112,10 @@ public final class TGExtendedPlayer implements ITGExtendedPlayer {
         attackTimes[0].copyFrom(other.attackTimes[0]); attackTimes[1].copyFrom(other.attackTimes[1]);
         gotCreativeFlightLastTick = other.gotCreativeFlightLastTick; wasFlying = other.wasFlying;
         gunMainHand = other.gunMainHand.copy(); gunOffHand = other.gunOffHand.copy();
-        jumpKeyPressed = other.jumpKeyPressed; isForwardKeyPressed = other.isForwardKeyPressed; isGliding = other.isGliding;
+        // A replacement player must receive fresh flight input from its client.
+        jumpKeyPressed = false;
+        isForwardKeyPressed = false;
+        isGliding = false;
     }
     public void swapAttackTimes() {
         AttackTime first = attackTimes[0]; attackTimes[0] = attackTimes[1]; attackTimes[1] = first;
